@@ -2,6 +2,12 @@
 -- 1/3: Tablolar ve kısıtlar (pgAdmin > Generate ERD için yalnız bu dosya yeterli)
 
 
+-- Tarih ve saatler Türkiye saatine göre tutulsun
+SET timezone = 'Europe/Istanbul';
+DO $$ BEGIN
+    EXECUTE format('ALTER DATABASE %I SET timezone TO %L', current_database(), 'Europe/Istanbul');
+END $$;
+
 CREATE EXTENSION IF NOT EXISTS pgcrypto;   -- crypt() / gen_salt('bf') ile şifre özeti
 
 -- Script tekrar çalıştırılabilsin diye eski nesneler silinir

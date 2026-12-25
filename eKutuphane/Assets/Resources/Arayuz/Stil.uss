@@ -38,8 +38,9 @@
 
 /* Giriş ekranı */
 .giris-zemin { flex-grow: 1; align-items: center; justify-content: center; background-color: rgb(30, 35, 43); }
-.giris-kutu { width: 560px; padding: 36px; border-radius: 12px; background-color: rgb(46, 52, 63); }
-.giris-kutu .unity-base-field__label { min-width: 210px; width: 210px; }
+.giris-kutu { width: 680px; padding: 36px; border-radius: 12px; background-color: rgb(46, 52, 63); }
+.giris-kutu .unity-base-field__label { min-width: 100px; width: 100px; }
+.ayar-paneli .unity-base-field__label { min-width: 215px; width: 215px; }
 .buyuk-baslik { font-size: 40px; -unity-font-style: bold; -unity-text-align: middle-center; }
 .alt-baslik { font-size: 20px; margin-bottom: 20px; -unity-text-align: middle-center; color: rgb(170, 178, 190); }
 .ayar-paneli { margin-top: 8px; padding-top: 8px; border-top-width: 1px; border-top-color: rgb(88, 98, 115); }
@@ -47,11 +48,13 @@
 /* Ana ekran */
 .ana-zemin { flex-grow: 1; background-color: rgb(30, 35, 43); }
 .ust-cubuk { flex-direction: row; align-items: center; height: 64px; padding: 0 16px; background-color: rgb(22, 26, 32); }
-.uygulama-adi { font-size: 28px; -unity-font-style: bold; flex-grow: 1; }
+.uygulama-adi { font-size: 28px; -unity-font-style: bold; }
+.istek { flex-grow: 1; flex-shrink: 1; flex-basis: 0; margin: 0 24px; white-space: normal; font-size: 19px; color: rgb(255, 204, 110); }
 .kullanici { margin-right: 16px; }
 .orta { flex-direction: row; flex-grow: 1; flex-shrink: 1; min-height: 0; }
 .menu { width: 190px; padding: 10px; background-color: rgb(37, 42, 51); }
 .menu-dugme { -unity-text-align: middle-left; }
+.menu-secili { background-color: rgb(38, 110, 200); }
 .icerik { flex-grow: 1; flex-shrink: 1; min-width: 0; }
 
 /* Veritabanı hareketleri */
@@ -83,13 +86,13 @@
 .unity-multi-column-header__column { background-color: rgb(22, 26, 32); border-color: rgb(58, 65, 77); }
 .unity-multi-column-header__column:hover { background-color: rgb(46, 52, 63); }
 .unity-base-popup-field__arrow { -unity-background-image-tint-color: rgb(230, 233, 238); }
-.hucre { font-size: 19px; padding-left: 6px; flex-grow: 1; -unity-text-align: middle-left; overflow: hidden; }
+.hucre { text-overflow: ellipsis; white-space: nowrap; font-size: 19px; padding-left: 6px; flex-grow: 1; -unity-text-align: middle-left; overflow: hidden; }
 .form { width: 430px; padding: 18px; border-radius: 10px; background-color: rgb(46, 52, 63); }
 .form-basligi { font-size: 24px; -unity-font-style: bold; margin-bottom: 8px; }
 .form-dugmeleri { margin-top: 12px; }
 .buyuyen { flex-grow: 1; flex-shrink: 1; }
 .filtre { width: 220px; }
-.kisa .unity-base-field__label { min-width: 48px; width: 48px; font-size: 18px; }
+.kisa .unity-base-field__label { min-width: 52px; width: 52px; font-size: 17px; }
 .alan-basligi { margin: 4px 7px; }
 .yazar-listesi { height: 130px; margin: 0 4px; padding: 4px; background-color: rgb(28, 32, 39); border-radius: 5px; }
 .yazar-listesi .unity-base-field { margin: 2px; font-size: 18px; }
@@ -103,3 +106,45 @@
 .rezervasyon-ust { margin-top: 12px; }
 .rezervasyon-kitabi { width: 380px; }
 .rapor-secimi { width: 400px; }
+
+/* Seçili satır ve kaydırma çubukları */
+.unity-collection-view__item:hover { background-color: rgb(52, 60, 73); }
+.unity-collection-view__item--selected, .unity-collection-view__item--selected:hover { background-color: rgb(38, 110, 200); }
+.unity-scroller__low-button, .unity-scroller__high-button { display: none; }
+.unity-scroller--vertical { width: 14px; border-width: 0; background-color: rgba(0, 0, 0, 0); }
+.unity-scroller--vertical .unity-scroller__slider { margin: 0; }
+.unity-scroller .unity-base-slider__tracker { background-color: rgb(28, 32, 39); border-width: 0; }
+.unity-scroller .unity-base-slider__dragger { background-color: rgb(88, 98, 115); border-width: 0; border-radius: 5px; }
+.unity-scroller .unity-base-slider__dragger-border { display: none; }
+
+/* Masa sahnesi (1920 x 1080 ölçüsüne göre) */
+.giris-masaya-don { position: absolute; top: 20px; right: 20px; }
+.masa-zemin { flex-grow: 1; overflow: hidden; background-color: rgb(185, 122, 87); }
+.resim { position: absolute; }
+.arkaplan { left: 0; top: 0; width: 1920px; height: 1080px; }
+.masa-resmi { left: 0; top: 780px; width: 1920px; height: 300px; }
+.ziyaretci { left: 500px; top: 130px; width: 640px; height: 820px; transition-property: translate, opacity; transition-duration: 0.6s; }
+.ziyaretci-disarida { translate: -500px 0; opacity: 0; }
+.bilgisayar { left: 1300px; top: 520px; width: 560px; height: 520px; }
+.bilgisayar-yazi { position: absolute; left: 60px; right: 60px; top: 150px; font-size: 26px; white-space: normal; -unity-text-align: middle-center; }
+.okuyucu { left: 130px; top: 850px; width: 300px; height: 200px; }
+.kart { left: 470px; top: 850px; width: 315px; height: 195px; }
+.kart-yazi { position: absolute; left: 98px; right: 12px; font-size: 18px; color: rgb(30, 34, 40); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.kart-ad { top: 66px; -unity-font-style: bold; }
+.kart-bilgi1 { top: 98px; }
+.kart-bilgi2 { top: 128px; }
+.kitap { left: 850px; top: 835px; width: 300px; height: 220px; }
+.kitap-adi { position: absolute; left: 0; right: 0; bottom: 0; font-size: 18px; -unity-text-align: middle-center; -unity-font-style: bold; }
+.tiklanir { transition-property: scale; transition-duration: 0.15s; }
+.tiklanir:hover { scale: 1.05; }
+.balon { position: absolute; left: 60px; top: 170px; width: 460px; padding: 20px; border-radius: 18px; border-width: 3px; border-color: rgb(30, 34, 40); background-color: rgb(255, 255, 255); }
+.balon .unity-label { color: rgb(30, 34, 40); white-space: normal; }
+.balon-ad { font-size: 24px; -unity-font-style: bold; }
+.balon-metin { font-size: 23px; }
+.masa-ust { position: absolute; right: 16px; top: 14px; flex-direction: row; align-items: center; padding: 6px 10px; border-radius: 10px; background-color: rgb(22, 26, 32); }
+.masa-ust .unity-label { margin-right: 10px; }
+.masa-ipucu { position: absolute; left: 130px; top: 795px; font-size: 21px; padding: 6px 14px; border-radius: 8px; background-color: rgb(22, 26, 32); }
+.baslangic { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0.55); }
+.baslangic-kutu { width: 620px; padding: 34px; border-radius: 14px; background-color: rgb(46, 52, 63); }
+.baslangic-kutu .unity-button { font-size: 23px; padding: 14px; }
+.aciklama { font-size: 18px; margin: 0 6px 14px 6px; white-space: normal; color: rgb(170, 178, 190); }

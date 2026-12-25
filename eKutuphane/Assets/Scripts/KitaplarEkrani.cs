@@ -43,9 +43,9 @@ public class KitaplarEkrani
         Arayuz.TabloAyarla(tablo);
         Arayuz.SutunEkle(tablo, "Kitap", 240, i => kitaplar[i].Baslik);
         Arayuz.SutunEkle(tablo, "Yazar", 240, i => kitaplar[i].Yazarlar);
-        Arayuz.SutunEkle(tablo, "Kategori", 150, i => kitaplar[i].Kategori);
-        Arayuz.SutunEkle(tablo, "Yayınevi", 150, i => kitaplar[i].Yayinevi);
-        Arayuz.SutunEkle(tablo, "Yıl", 60, i => kitaplar[i].Yil);
+        Arayuz.SutunEkle(tablo, "Kategori", 195, i => kitaplar[i].Kategori);
+        Arayuz.SutunEkle(tablo, "Yayınevi", 195, i => kitaplar[i].Yayinevi);
+        Arayuz.SutunEkle(tablo, "Yıl", 70, i => kitaplar[i].Yil);
         Arayuz.SutunEkle(tablo, "Rafta", 80, i => kitaplar[i].Rafta + " / " + kitaplar[i].Toplam);
         tablo.selectionChanged += secim =>
         {
@@ -170,6 +170,9 @@ public class KitaplarEkrani
 
         foreach (var kutu in yazarKutulari)
             kutu.Value.SetValueWithoutNotify(kitap.YazarIdleri.Contains(kutu.Key));
+        // Kitabın yazarları listenin başında görünsün
+        foreach (var kutu in yazarKutulari.Values.OrderByDescending(k => k.value).ThenBy(k => k.text))
+            yazarListesi.Add(kutu);
         seciliYazarlar = new List<int>(kitap.YazarIdleri);
     }
 

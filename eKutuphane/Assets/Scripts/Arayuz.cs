@@ -9,6 +9,7 @@ public static class Arayuz
         tablo.fixedItemHeight = 36;
         tablo.selectionType = SelectionType.Single;
         tablo.columns.stretchMode = Columns.StretchMode.GrowAndFill;
+        tablo.makeNoneElement = () => new Label("Kayıt yok");
     }
 
     // deger: satır numarasını alıp hücrede yazacak metni döndürür
@@ -19,7 +20,7 @@ public static class Arayuz
             name = baslik,
             title = baslik,
             width = genislik,
-            stretchable = true,
+            stretchable = genislik >= 200,   // geniş sütunlar boş alanı doldurur
             makeCell = () =>
             {
                 var hucre = new Label();

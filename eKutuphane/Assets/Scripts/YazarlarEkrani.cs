@@ -30,9 +30,9 @@ public class YazarlarEkrani
         Arayuz.TabloAyarla(tablo);
         Arayuz.SutunEkle(tablo, "Ad", 200, i => yazarlar[i].Ad);
         Arayuz.SutunEkle(tablo, "Soyad", 200, i => yazarlar[i].Soyad);
-        Arayuz.SutunEkle(tablo, "Doğum yılı", 120, i => yazarlar[i].DogumYili);
+        Arayuz.SutunEkle(tablo, "Doğum yılı", 130, i => yazarlar[i].DogumYili);
         Arayuz.SutunEkle(tablo, "Ülke", 200, i => yazarlar[i].Ulke);
-        Arayuz.SutunEkle(tablo, "Kitap sayısı", 120, i => yazarlar[i].KitapSayisi.ToString());
+        Arayuz.SutunEkle(tablo, "Kitap sayısı", 130, i => yazarlar[i].KitapSayisi.ToString());
         tablo.selectionChanged += secim =>
         {
             var yazar = secim.FirstOrDefault() as Yazar;

@@ -86,7 +86,7 @@ public static class KitapIslemleri
         const string sql =
             "SELECT k.kitap_id, k.isbn, k.baslik, k.yayinevi_id, k.kategori_id, k.yayin_yili, k.sayfa_sayisi, " +
             "(SELECT min(raf_konumu) FROM kopya WHERE kitap_id = k.kitap_id), " +
-            "(SELECT string_agg(barkod || ' (' || lower(durum) || ')', E'\\n' ORDER BY kopya_no) FROM kopya WHERE kitap_id = k.kitap_id), " +
+            "(SELECT string_agg(barkod || ' (' || CASE durum WHEN 'RAFTA' THEN 'rafta' WHEN 'ODUNCTE' THEN 'ödünçte' WHEN 'AYRILDI' THEN 'ayrıldı' ELSE lower(durum) END || ')', E'\\n' ORDER BY kopya_no) FROM kopya WHERE kitap_id = k.kitap_id), " +
             "(SELECT string_agg(yazar_id::text, ',' ORDER BY sira) FROM kitap_yazar WHERE kitap_id = k.kitap_id) " +
             "FROM kitap k WHERE k.kitap_id = @id";
 

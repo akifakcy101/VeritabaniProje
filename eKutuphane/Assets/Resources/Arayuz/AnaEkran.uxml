@@ -3,11 +3,13 @@
     <ui:VisualElement class="ana-zemin">
         <ui:VisualElement class="ust-cubuk">
             <ui:Label text="e-Kütüphane" class="uygulama-adi" />
+            <ui:Label name="istek" class="istek" />
             <ui:Label name="kullanici" class="kullanici" />
+            <ui:Button name="masaya-don" text="Masaya Dön" class="ana-dugme" />
             <ui:Button name="cikis" text="Çıkış" />
         </ui:VisualElement>
         <ui:VisualElement class="orta">
-            <ui:VisualElement class="menu">
+            <ui:VisualElement name="menu" class="menu">
                 <ui:Button name="menu-odunc" text="Ödünç / İade" class="menu-dugme" />
                 <ui:Button name="menu-uyeler" text="Üyeler" class="menu-dugme" />
                 <ui:Button name="menu-kitaplar" text="Kitaplar" class="menu-dugme" />

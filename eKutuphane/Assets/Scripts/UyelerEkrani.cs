@@ -38,14 +38,14 @@ public class UyelerEkrani
         sifre.isPasswordField = true;
 
         Arayuz.TabloAyarla(tablo);
-        Arayuz.SutunEkle(tablo, "No", 60, i => uyeler[i].Id.ToString());
-        Arayuz.SutunEkle(tablo, "Ad Soyad", 200, i => uyeler[i].Ad + " " + uyeler[i].Soyad);
+        Arayuz.SutunEkle(tablo, "No", 50, i => uyeler[i].Id.ToString());
+        Arayuz.SutunEkle(tablo, "Ad Soyad", 170, i => uyeler[i].Ad + " " + uyeler[i].Soyad);
         Arayuz.SutunEkle(tablo, "E-posta", 260, i => uyeler[i].Eposta);
-        Arayuz.SutunEkle(tablo, "Üye tipi", 140, i => uyeler[i].TipAdi);
-        Arayuz.SutunEkle(tablo, "Okul no", 130, i => uyeler[i].OkulNo);
-        Arayuz.SutunEkle(tablo, "Ödünç", 80, i => uyeler[i].AcikOdunc.ToString());
-        Arayuz.SutunEkle(tablo, "Borç (TL)", 100, i => uyeler[i].Borc.ToString("0.00"));
-        Arayuz.SutunEkle(tablo, "Durum", 90, i => uyeler[i].Aktif ? "Aktif" : "Pasif");
+        Arayuz.SutunEkle(tablo, "Üye tipi", 150, i => uyeler[i].TipAdi);
+        Arayuz.SutunEkle(tablo, "Okul no", 145, i => uyeler[i].OkulNo);
+        Arayuz.SutunEkle(tablo, "Ödünç", 85, i => uyeler[i].AcikOdunc.ToString());
+        Arayuz.SutunEkle(tablo, "Borç (TL)", 110, i => uyeler[i].Borc.ToString("0.00"));
+        Arayuz.SutunEkle(tablo, "Durum", 85, i => uyeler[i].Aktif ? "Aktif" : "Pasif");
         tablo.selectionChanged += secim => Sec(secim.FirstOrDefault() as Uye);
 
         arama.RegisterValueChangedCallback(e => Listele());
@@ -64,6 +64,18 @@ public class UyelerEkrani
         }
         FormuDoldur(null);
         Listele();
+    }
+
+    // Okutulan kimlikteki bilgileri yeni üye formuna yazar, şifre elle girilir
+    public void KimlikDoldur(Uye kimlik)
+    {
+        YeniUye();
+        ad.value = kimlik.Ad;
+        soyad.value = kimlik.Soyad;
+        eposta.value = kimlik.Eposta;
+        telefon.value = kimlik.Telefon;
+        okulNo.value = kimlik.OkulNo;
+        MesajYaz("Kimlik okundu, üye tipini seçip şifre girin.", true);
     }
 
     private void Listele()

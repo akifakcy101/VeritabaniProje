@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="/Assets/Resources/Arayuz/Stil.uss" />
     <ui:VisualElement class="giris-zemin">
+        <ui:Button name="masaya-don" text="Masaya Dön" class="giris-masaya-don" />
         <ui:VisualElement class="giris-kutu">
             <ui:Label text="e-Kütüphane" class="buyuk-baslik" />
             <ui:Label text="Personel girişi" class="alt-baslik" />

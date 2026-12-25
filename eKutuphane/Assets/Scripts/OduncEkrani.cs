@@ -74,6 +74,17 @@ public class OduncEkrani
         }
     }
 
+    public void KartOkut(int no)
+    {
+        uyeNo.value = no.ToString();
+        UyeOku();
+    }
+
+    public void BarkodOkut(string kod)
+    {
+        barkod.value = kod;
+    }
+
     private static void EnterIle(TextField alan, Action islem)
     {
         alan.RegisterCallback<KeyDownEvent>(e =>

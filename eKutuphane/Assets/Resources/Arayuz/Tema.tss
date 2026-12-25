@@ -1,1 +1,10 @@
 @import url("unity-theme://default");
+
+/* Açılır listeler panelin dışında çizildiği için renkleri burada */
+.unity-base-dropdown__container-inner {
+    background-color: rgb(28, 32, 39);
+    border-color: rgb(88, 98, 115);
+}
+.unity-base-dropdown__item { background-color: rgb(28, 32, 39); }
+.unity-base-dropdown__item:hover { background-color: rgb(38, 110, 200); }
+.unity-base-dropdown__label { color: rgb(230, 233, 238); font-size: 19px; }

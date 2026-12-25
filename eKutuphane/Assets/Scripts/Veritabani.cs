@@ -22,6 +22,9 @@ public static class Veritabani
     // Procedure ve trigger'lardan gelen mesajlar bu olayla ekrana gönderilir
     public static event Action<string> MesajGeldi;
 
+    // Kayıt değiştiren bir işlem başarıyla bitince çalışır
+    public static event Action IslemYapildi;
+
     // Ayar dosyası proje klasöründe değil, bu yüzden şifre GitHub'a gitmez
     private static string AyarDosyasi
     {
@@ -48,7 +51,8 @@ public static class Veritabani
             Database = Ayar.veritabani,
             Username = Ayar.kullanici,
             Password = Ayar.sifre,
-            Timeout = 5
+            Timeout = 5,
+            Timezone = "Europe/Istanbul"
         };
 
         var baglanti = new NpgsqlConnection(metin.ConnectionString);
@@ -85,10 +89,39 @@ public static class Veritabani
             }
             catch (PostgresException hata)
             {
-                MesajGonder("REDDEDİLDİ " + hata.MessageText);
+                MesajGonder("REDDEDİLDİ: " + HataMetni(hata));
                 throw;
             }
         }
+        if (IslemYapildi != null)
+            IslemYapildi();
+    }
+
+    // Sorgunun ilk satırını metin olarak döndürür, sonuç yoksa null
+    public static string[] IlkSatir(string sql)
+    {
+        using (var baglanti = BaglantiAc())
+        using (var komut = new NpgsqlCommand(sql, baglanti))
+        using (var o = komut.ExecuteReader())
+        {
+            if (!o.Read())
+                return null;
+            var satir = new string[o.FieldCount];
+            for (int i = 0; i < satir.Length; i++)
+                satir[i] = Convert.ToString(o.GetValue(i));
+            return satir;
+        }
+    }
+
+    // Bütün kayıtları silip örnek verileri baştan yükler (senaryo modu için)
+    public static void OrnekVerileriYukle()
+    {
+        const string temizle =
+            "TRUNCATE islem_log, ceza, rezervasyon, odunc, kopya, kitap_yazar, kitap, yazar, kategori, " +
+            "yayinevi, uye, kullanici, uye_tipi, rol RESTART IDENTITY CASCADE;\n";
+        using (var baglanti = BaglantiAc())
+        using (var komut = new NpgsqlCommand(temizle + Resources.Load<TextAsset>("ornek_veriler").text, baglanti))
+            komut.ExecuteNonQuery();
     }
 
     // Boş metinler veritabanına NULL olarak gider

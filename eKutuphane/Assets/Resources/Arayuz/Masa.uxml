@@ -1,0 +1,52 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Assets/Resources/Arayuz/Stil.uss" />
+    <ui:VisualElement class="masa-zemin">
+        <ui:VisualElement name="arkaplan" class="resim arkaplan" />
+        <ui:VisualElement name="ziyaretci" class="resim ziyaretci ziyaretci-disarida" />
+        <ui:VisualElement name="masa" class="resim masa-resmi" />
+        <ui:VisualElement name="okuyucu" class="resim okuyucu" />
+        <ui:VisualElement name="kart" class="resim kart tiklanir">
+            <ui:Label name="kart-ad" class="kart-yazi kart-ad" />
+            <ui:Label name="kart-bilgi1" class="kart-yazi kart-bilgi1" />
+            <ui:Label name="kart-bilgi2" class="kart-yazi kart-bilgi2" />
+        </ui:VisualElement>
+        <ui:VisualElement name="kitap" class="resim kitap tiklanir">
+            <ui:Label name="kitap-adi" class="kitap-adi" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bilgisayar" class="resim bilgisayar tiklanir">
+            <ui:Label text="e-Kütüphane&#10;Açmak için tıkla" class="bilgisayar-yazi" />
+        </ui:VisualElement>
+        <ui:VisualElement name="balon" class="balon">
+            <ui:Label name="balon-ad" class="balon-ad" />
+            <ui:Label name="balon-metin" class="balon-metin" />
+        </ui:VisualElement>
+        <ui:Label name="ipucu" class="masa-ipucu" />
+        <ui:VisualElement class="masa-ust">
+            <ui:Label name="mod" />
+            <ui:Button name="gonder" text="Ziyaretçiyi Gönder" />
+            <ui:Button name="menu" text="Menü" />
+        </ui:VisualElement>
+        <ui:VisualElement name="baslangic" class="baslangic">
+            <ui:VisualElement class="baslangic-kutu">
+                <ui:Label text="e-Kütüphane" class="buyuk-baslik" />
+                <ui:Label name="baslangic-mesaj" class="mesaj" />
+                <ui:VisualElement name="modlar">
+                    <ui:Button name="senaryo" text="Senaryo Modu" class="ana-dugme" />
+                    <ui:Label text="Sunum için: ziyaretçiler belli bir sırayla gelir." class="aciklama" />
+                    <ui:Button name="normal" text="Normal Mod" />
+                    <ui:Label text="Ziyaretçiler rastgele isteklerle gelir." class="aciklama" />
+                    <ui:Button name="serbest" text="Ziyaretçisiz" />
+                    <ui:Label text="Yalnızca bilgisayardaki program kullanılır." class="aciklama" />
+                    <ui:Button name="kapat" text="Çıkış" />
+                </ui:VisualElement>
+                <ui:VisualElement name="sifirla-onay">
+                    <ui:Label text="Senaryo için bütün kayıtlar silinip örnek veriler baştan yüklenecek. Devam edilsin mi?" class="onay-metni" />
+                    <ui:VisualElement class="satir">
+                        <ui:Button name="sifirla-hayir" text="Vazgeç" class="esit" />
+                        <ui:Button name="sifirla-evet" text="Sıfırla ve Başla" class="esit tehlike-dugme" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

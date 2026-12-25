@@ -86,7 +86,7 @@ public class RaporlarEkrani
             for (int i = 0; i < basliklar.Length; i++)
             {
                 int sutun = i;
-                Arayuz.SutunEkle(tablo, basliklar[i], 180, satir => satirlar[satir][sutun]);
+                Arayuz.SutunEkle(tablo, basliklar[i], 200, satir => satirlar[satir][sutun]);
             }
             tablo.itemsSource = satirlar;
             tablo.Rebuild();
