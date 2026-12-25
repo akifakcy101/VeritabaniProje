@@ -15,6 +15,7 @@
                 <ui:Button name="menu-kitaplar" text="Kitaplar" class="menu-dugme" />
                 <ui:Button name="menu-yazarlar" text="Yazarlar" class="menu-dugme" />
                 <ui:Button name="menu-raporlar" text="Raporlar" class="menu-dugme" />
+                <ui:Button name="menu-tablolar" text="Tablolar" class="menu-dugme" />
             </ui:VisualElement>
             <ui:VisualElement name="icerik" class="icerik" />
         </ui:VisualElement>

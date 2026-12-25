@@ -1,18 +1,40 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
-// Kütüphanecinin masası: ziyaretçiler gelir, kart ve kitaplar burada okutulur
-public class MasaEkrani
+// Kütüphanecinin masası: ziyaretçiler gelir, kart ve kitaplar burada okutulur.
+// Masadaki nesneler sahnede durur, konuşma balonu ve menü Masa.uxml dosyasındadır.
+public class MasaEkrani : MonoBehaviour
 {
     private enum Mod { Senaryo, Normal, Serbest }
 
-    private readonly VisualElement ekran;
-    private readonly Program program;
-    private readonly VisualElement ziyaretciResmi, okuyucu, kart, kitap, balon, baslangic, modlar, sifirlaOnay;
-    private readonly Label balonAd, balonMetin, kartAd, kartBilgi1, kartBilgi2, kitapAdi, ipucu, modYazisi, baslangicMesaji;
-    private readonly Button gonder;
+    [Header("Sahnedeki nesneler")]
+    [SerializeField] private SpriteRenderer ziyaretciResmi;
+    [SerializeField] private SpriteRenderer okuyucu;
+    [SerializeField] private SpriteRenderer kart;
+    [SerializeField] private SpriteRenderer kitap;
+    [SerializeField] private SpriteRenderer bilgisayar;
+    [SerializeField] private TextMesh kartAd;
+    [SerializeField] private TextMesh kartBilgi1;
+    [SerializeField] private TextMesh kartBilgi2;
+    [SerializeField] private TextMesh kitapAdi;
+
+    [Header("Çizimler")]
+    [SerializeField] private Sprite[] ziyaretciCizimleri;
+    [SerializeField] private Sprite uyeKarti;
+    [SerializeField] private Sprite kimlik;
+    [SerializeField] private Sprite okuyucuBos;
+    [SerializeField] private Sprite okuyucuDolu;
+
+    private Program program;
+    private Action programiAc;
+    private VisualElement balon, baslangic, modlar, sifirlaOnay;
+    private Label balonAd, balonMetin, ipucu, modYazisi, baslangicMesaji;
+    private Button gonder, devam;
 
     private Mod mod = Mod.Serbest;
     private Queue<Ziyaretci> sira = new Queue<Ziyaretci>();
@@ -20,71 +42,184 @@ public class MasaEkrani
     private int istekSirasi;
     private bool gidiyor;
     private bool masadayiz = true;
-    private int tur;   // eski zamanlayıcılar yeni ziyaretçiyi etkilemesin diye
+    private bool menuAcik;
+    private bool basladi;   // bir mod seçildiyse menüden geri dönülebilir
+    private Vector3 ziyaretciYeri;
+    private SpriteRenderer uzerindeki;   // farenin üstünde olduğu nesne
+    private Vector3 uzerindekiBoyut;
 
-    public MasaEkrani(VisualElement alan, Program program, Action programiAc)
+    private AudioSource ses;
+    private AudioClip okumaSesi;
+    private Vector3 kartYeri, kitapYeri;
+    private SpriteRenderer suruklenen;   // farenin tuttuğu kart veya kitap
+    private Vector3 tutmaFarki;
+    private bool okutuldu;               // okuyucunun üstünde bir kez okunsun diye
+
+    public void Kur(VisualElement alan, Program program, Action programiAc)
     {
         this.program = program;
-        ekran = Resources.Load<VisualTreeAsset>("Arayuz/Masa").Instantiate();
+        this.programiAc = programiAc;
+        var ekran = Resources.Load<VisualTreeAsset>("Arayuz/Masa").Instantiate();
         ekran.style.flexGrow = 1;
         alan.Add(ekran);
 
-        ziyaretciResmi = ekran.Q("ziyaretci");
-        okuyucu = ekran.Q("okuyucu");
-        kart = ekran.Q("kart");
-        kitap = ekran.Q("kitap");
         balon = ekran.Q("balon");
         baslangic = ekran.Q("baslangic");
         modlar = ekran.Q("modlar");
         sifirlaOnay = ekran.Q("sifirla-onay");
         balonAd = ekran.Q<Label>("balon-ad");
         balonMetin = ekran.Q<Label>("balon-metin");
-        kartAd = ekran.Q<Label>("kart-ad");
-        kartBilgi1 = ekran.Q<Label>("kart-bilgi1");
-        kartBilgi2 = ekran.Q<Label>("kart-bilgi2");
-        kitapAdi = ekran.Q<Label>("kitap-adi");
         ipucu = ekran.Q<Label>("ipucu");
         modYazisi = ekran.Q<Label>("mod");
         baslangicMesaji = ekran.Q<Label>("baslangic-mesaj");
         gonder = ekran.Q<Button>("gonder");
 
-        ResimKoy(ekran.Q("arkaplan"), "arkaplan");
-        ResimKoy(ekran.Q("masa"), "masa");
-        ResimKoy(ekran.Q("bilgisayar"), "bilgisayar");
-        ResimKoy(okuyucu, "kart_okuyucu_bos");
-        ResimKoy(kitap, "kitap");
-
-        ekran.Q("bilgisayar").RegisterCallback<ClickEvent>(e =>
-        {
-            masadayiz = false;
-            programiAc();
-        });
-        kart.RegisterCallback<ClickEvent>(e => KartOkut());
-        kitap.RegisterCallback<ClickEvent>(e => KitapOkut());
         gonder.clicked += () => Ugurla("Peki, iyi günler.");
         ekran.Q<Button>("menu").clicked += MenuyuAc;
-
+        devam = ekran.Q<Button>("devam");
+        devam.clicked += MenuyuKapat;
         ekran.Q<Button>("senaryo").clicked += () => OnayGoster(true);
         ekran.Q<Button>("sifirla-hayir").clicked += () => OnayGoster(false);
         ekran.Q<Button>("sifirla-evet").clicked += SenaryoyuBaslat;
         ekran.Q<Button>("normal").clicked += () => Baslat(Mod.Normal);
         ekran.Q<Button>("serbest").clicked += () => Baslat(Mod.Serbest);
-        ekran.Q<Button>("kapat").clicked += Application.Quit;
+        ekran.Q<Button>("kapat").clicked += Kapat;
 
+        ziyaretciYeri = ziyaretciResmi.transform.position;
+        kartYeri = kart.transform.position;
+        kitapYeri = kitap.transform.position;
+        ses = gameObject.AddComponent<AudioSource>();
+        okumaSesi = Resources.Load<AudioClip>("Sesler/okuma");
+        ziyaretciResmi.gameObject.SetActive(false);
         MasayiTopla();
         MenuyuAc();
     }
 
-    private static void ResimKoy(VisualElement eleman, string ad)
+    // Bilgisayara tıklamayı, kart ve kitabı sürüklemeyi kontrol eder
+    private void Update()
     {
-        eleman.style.backgroundImage = new StyleBackground(Resources.Load<Texture2D>("Cizimler/" + ad));
+        if (program == null || Mouse.current == null)
+            return;
+
+        // Esc menüyü açar, tekrar basınca kapatır
+        if (masadayiz && basladi && suruklenen == null && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (menuAcik)
+                MenuyuKapat();
+            else
+                MenuyuAc();
+        }
+
+        if (suruklenen != null)
+        {
+            Surukle();
+            return;
+        }
+
+        SpriteRenderer nesne = masadayiz && !menuAcik ? FareninAltindaki() : null;
+        if (nesne != uzerindeki)
+        {
+            if (uzerindeki != null)
+                uzerindeki.transform.localScale = uzerindekiBoyut;
+            uzerindeki = nesne;
+            if (nesne != null)
+            {
+                uzerindekiBoyut = nesne.transform.localScale;
+                nesne.transform.localScale = uzerindekiBoyut * 1.05f;
+            }
+        }
+
+        if (nesne == null || !Mouse.current.leftButton.wasPressedThisFrame)
+            return;
+        if (nesne == bilgisayar)
+        {
+            masadayiz = false;
+            programiAc();
+        }
+        else
+        {
+            suruklenen = nesne;
+            okutuldu = false;
+            tutmaFarki = nesne.transform.position - FareYeri();
+            KatmanDegistir(nesne, 10);   // tutulan nesne en önde görünsün
+        }
+    }
+
+    private void Surukle()
+    {
+        suruklenen.transform.position = FareYeri() + tutmaFarki;
+
+        // Okuyucunun üstüne gelince okur, üstünden çekilip tekrar getirilirse yeniden okur
+        bool ustunde = okuyucu.bounds.Contains(suruklenen.transform.position);
+        if (ustunde && !okutuldu)
+        {
+            if (suruklenen == kart)
+                KartOkut();
+            else
+                KitapOkut();
+        }
+        okutuldu = ustunde;
+
+        if (!Mouse.current.leftButton.isPressed)
+        {
+            var birakilan = suruklenen;
+            suruklenen = null;   // dönüş başlamadan önce bırakılmış sayılmalı
+            KatmanDegistir(birakilan, -10);
+            StartCoroutine(YerineDon(birakilan, birakilan == kart ? kartYeri : kitapYeri));
+        }
+    }
+
+    private static void KatmanDegistir(SpriteRenderer nesne, int fark)
+    {
+        foreach (var cizici in nesne.GetComponentsInChildren<Renderer>())
+            cizici.sortingOrder += fark;
+    }
+
+    private IEnumerator YerineDon(SpriteRenderer nesne, Vector3 yer)
+    {
+        while (suruklenen != nesne && (nesne.transform.position - yer).sqrMagnitude > 0.0001f)
+        {
+            nesne.transform.position = Vector3.MoveTowards(nesne.transform.position, yer, 25f * Time.deltaTime);
+            yield return null;
+        }
+    }
+
+    private static Vector3 FareYeri()
+    {
+        var yer = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        yer.z = 0;
+        return yer;
+    }
+
+    private static SpriteRenderer FareninAltindaki()
+    {
+        var carpan = Physics2D.OverlapPoint(FareYeri());
+        return carpan == null ? null : carpan.GetComponent<SpriteRenderer>();
+    }
+
+    private static void Kapat()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;   // editörde Play'i durdurur
+#else
+        Application.Quit();
+#endif
     }
 
     private void MenuyuAc()
     {
         baslangicMesaji.text = "";
         OnayGoster(false);
+        menuAcik = true;
+        Arayuz.Goster(devam, basladi);
         Arayuz.Goster(baslangic, true);
+    }
+
+    // Oyuna kaldığı yerden devam eder
+    private void MenuyuKapat()
+    {
+        menuAcik = false;
+        Arayuz.Goster(baslangic, false);
     }
 
     private void OnayGoster(bool goster)
@@ -111,16 +246,18 @@ public class MasaEkrani
     private void Baslat(Mod yeniMod)
     {
         mod = yeniMod;
-        tur++;
+        StopAllCoroutines();
+        okuyucu.sprite = okuyucuBos;
+        basladi = true;
         ziyaretci = null;
         gidiyor = false;
         sira = mod == Mod.Senaryo ? new Queue<Ziyaretci>(ZiyaretciUretici.Senaryo()) : new Queue<Ziyaretci>();
         modYazisi.text = mod == Mod.Senaryo ? "Senaryo Modu" : mod == Mod.Normal ? "Normal Mod" : "Ziyaretçisiz";
-        ziyaretciResmi.AddToClassList("ziyaretci-disarida");
+        ziyaretciResmi.gameObject.SetActive(false);
         MasayiTopla();
-        Arayuz.Goster(baslangic, false);
+        MenuyuKapat();
         ipucu.text = Oturum.Acik ? "Bilgisayara tıklayıp programı açın." : "Bilgisayara tıklayıp giriş yapın.";
-        Sonra(900, SiradakiGelsin);
+        Sonra(0.9f, SiradakiGelsin);
     }
 
     private void SiradakiGelsin()
@@ -149,9 +286,8 @@ public class MasaEkrani
         gidiyor = false;
         istekSirasi = 0;
         program.YeniZiyaretci();
-        ResimKoy(ziyaretciResmi, ziyaretci.Resim);
-        ziyaretciResmi.RemoveFromClassList("ziyaretci-disarida");
-        Sonra(600, IstegiGoster);
+        ziyaretciResmi.sprite = ziyaretciCizimleri.First(c => c.name == ziyaretci.Resim);
+        StartCoroutine(Yuru(true, IstegiGoster));
     }
 
     private void IstegiGoster()
@@ -162,25 +298,25 @@ public class MasaEkrani
         Arayuz.Goster(balon, true);
         Arayuz.Goster(gonder, true);
 
-        Arayuz.Goster(kart, istek.Kart != "");
+        kart.gameObject.SetActive(istek.Kart != "");
         if (istek.Kart == "uye")
         {
-            ResimKoy(kart, "uye_kartı");
+            kart.sprite = uyeKarti;
             kartAd.text = ziyaretci.AdSoyad;
             kartBilgi1.text = "Üye no: " + ziyaretci.UyeNo;
             kartBilgi2.text = "";
         }
         else if (istek.Kart == "kimlik")
         {
-            ResimKoy(kart, "kimlik");
+            kart.sprite = kimlik;
             kartAd.text = ziyaretci.AdSoyad;
             kartBilgi1.text = "No: " + ziyaretci.Kimlik.OkulNo;
             kartBilgi2.text = "Tel: " + ziyaretci.Kimlik.Telefon;
         }
 
-        Arayuz.Goster(kitap, istek.Barkod != "");
+        kitap.gameObject.SetActive(istek.Barkod != "");
         kitapAdi.text = istek.KitapAdi;
-        ipucu.text = istek.Barkod != "" ? "Okutmak için karta ve kitaba tıklayın." : "Okutmak için karta tıklayın.";
+        ipucu.text = istek.Barkod != "" ? "Kartı ve kitabı okuyucunun üstüne sürükleyin." : "Kartı okuyucunun üstüne sürükleyin.";
         program.IstekYaz(ziyaretci.AdSoyad + ": " + istek.Metin);
     }
 
@@ -207,8 +343,9 @@ public class MasaEkrani
     private void Okundu(string metin)
     {
         ipucu.text = metin + ". İşlem için bilgisayara tıklayın.";
-        ResimKoy(okuyucu, "kart_okuyucu_dolu");
-        ekran.schedule.Execute(() => ResimKoy(okuyucu, "kart_okuyucu_bos")).StartingIn(1500);
+        okuyucu.sprite = okuyucuDolu;
+        ses.PlayOneShot(okumaSesi);
+        Sonra(1.5f, () => okuyucu.sprite = okuyucuBos);
     }
 
     // Programda yapılan her işlemden sonra ziyaretçinin isteği yerine geldi mi diye bakar
@@ -248,31 +385,51 @@ public class MasaEkrani
         MasayiTopla();
         balonMetin.text = sozu;
         Arayuz.Goster(balon, true);
-        Sonra(1600, () =>
+        Sonra(1.6f, () =>
         {
             Arayuz.Goster(balon, false);
-            ziyaretciResmi.AddToClassList("ziyaretci-disarida");
-            Sonra(1000, SiradakiGelsin);
+            StartCoroutine(Yuru(false, () => Sonra(0.5f, SiradakiGelsin)));
         });
     }
 
     private void MasayiTopla()
     {
         Arayuz.Goster(balon, false);
-        Arayuz.Goster(kart, false);
-        Arayuz.Goster(kitap, false);
+        kart.gameObject.SetActive(false);
+        kitap.gameObject.SetActive(false);
+        kart.transform.position = kartYeri;
+        kitap.transform.position = kitapYeri;
         Arayuz.Goster(gonder, false);
         ipucu.text = "";
         program.IstekYaz("");
     }
 
-    private void Sonra(int milisaniye, Action islem)
+    private void Sonra(float saniye, Action islem)
     {
-        int buTur = tur;
-        ekran.schedule.Execute(() =>
+        StartCoroutine(Bekle(saniye, islem));
+    }
+
+    private static IEnumerator Bekle(float saniye, Action islem)
+    {
+        yield return new WaitForSeconds(saniye);
+        islem();
+    }
+
+    // Ziyaretçiyi soldan masanın önüne getirir veya geri götürür
+    private IEnumerator Yuru(bool geliyor, Action bitince)
+    {
+        var disari = ziyaretciYeri + Vector3.left * 5f;
+        ziyaretciResmi.gameObject.SetActive(true);
+        for (float t = 0; t < 1f; t += Time.deltaTime / 0.6f)
         {
-            if (buTur == tur)
-                islem();
-        }).StartingIn(milisaniye);
+            float oran = Mathf.SmoothStep(0, 1, geliyor ? t : 1 - t);
+            ziyaretciResmi.transform.position = Vector3.Lerp(disari, ziyaretciYeri, oran);
+            ziyaretciResmi.color = new Color(1, 1, 1, oran);
+            yield return null;
+        }
+        ziyaretciResmi.transform.position = ziyaretciYeri;
+        ziyaretciResmi.color = Color.white;
+        ziyaretciResmi.gameObject.SetActive(geliyor);
+        bitince();
     }
 }

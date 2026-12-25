@@ -133,8 +133,11 @@ public class Program
         MenuBagla("menu-yazarlar", () => new YazarlarEkrani(EkranYukle(icerik, "Yazarlar"), OnaySor));
         MenuBagla("menu-raporlar", () => new RaporlarEkrani(EkranYukle(icerik, "Raporlar")));
 
-        // Yazar yönetimi yalnızca yöneticiye açık
+        MenuBagla("menu-tablolar", () => new TablolarEkrani(EkranYukle(icerik, "Tablolar")));
+
+        // Yazar yönetimi ve tablolar yalnızca yöneticiye açık
         Arayuz.Goster(menu.Q("menu-yazarlar"), Oturum.Yonetici);
+        Arayuz.Goster(menu.Q("menu-tablolar"), Oturum.Yonetici);
         ekran.Q<Button>("hareket-temizle").clicked += () => hareketler.Clear();
 
         ekran.Q<Button>("onay-evet").clicked += () =>

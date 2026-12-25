@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Npgsql;
 using UnityEngine.UIElements;
 
 public class RaporlarEkrani
@@ -15,7 +14,6 @@ public class RaporlarEkrani
     private readonly MultiColumnListView tablo;
     private readonly Label mesaj;
     private readonly List<Rapor> raporlar = new List<Rapor>();
-    private List<string[]> satirlar = new List<string[]>();
 
     public RaporlarEkrani(VisualElement ekran)
     {
@@ -61,36 +59,8 @@ public class RaporlarEkrani
     {
         try
         {
-            var yeniSatirlar = new List<string[]>();
-            string[] basliklar;
-            using (var baglanti = Veritabani.BaglantiAc())
-            using (var komut = new NpgsqlCommand(raporlar[secim.index].Sql, baglanti))
-            using (var o = komut.ExecuteReader())
-            {
-                basliklar = new string[o.FieldCount];
-                for (int i = 0; i < basliklar.Length; i++)
-                    basliklar[i] = o.GetName(i);
-
-                while (o.Read())
-                {
-                    var satir = new string[o.FieldCount];
-                    for (int i = 0; i < satir.Length; i++)
-                        satir[i] = o.IsDBNull(i) ? "" : o.GetString(i);
-                    yeniSatirlar.Add(satir);
-                }
-            }
-
-            tablo.itemsSource = null;
-            tablo.columns.Clear();
-            satirlar = yeniSatirlar;
-            for (int i = 0; i < basliklar.Length; i++)
-            {
-                int sutun = i;
-                Arayuz.SutunEkle(tablo, basliklar[i], 200, satir => satirlar[satir][sutun]);
-            }
-            tablo.itemsSource = satirlar;
-            tablo.Rebuild();
-            Arayuz.MesajYaz(mesaj, satirlar.Count + " kayıt", true);
+            int adet = Arayuz.SorguGoster(tablo, raporlar[secim.index].Sql);
+            Arayuz.MesajYaz(mesaj, adet + " kayıt", true);
         }
         catch (Exception hata)
         {

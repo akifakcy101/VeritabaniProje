@@ -18,7 +18,7 @@ INSERT INTO uye_tipi (tip_adi, max_kitap, odunc_gun, gunluk_ceza) VALUES
 -- Personel (şifreler: Yonetici: Admin123!, Görevliler: Gorevli123!)
 INSERT INTO kullanici (rol_id, ad, soyad, eposta, sifre_hash, telefon) VALUES
     (1, 'Sistem',  'Yöneticisi', 'admin@ekutuphane.edu.tr', crypt('Admin123!',  gen_salt('bf')), '03125550001'),
-    (2, 'Ayşe',    'Kaya',       'ayse.kaya@ekutuphane.edu.tr', crypt('Gorevli123!', gen_salt('bf')), '03125550002'),
+    (2, 'Akif',    'Akçay',      'akif.akcay@ekutuphane.edu.tr', crypt('Gorevli123!', gen_salt('bf')), '03125550002'),
     (2, 'Mehmet',  'Demir',      'mehmet.demir@ekutuphane.edu.tr', crypt('Gorevli123!', gen_salt('bf')), '03125550003');
 
 -- Üyeler procedure ile eklenir (şifre: Uye123!)

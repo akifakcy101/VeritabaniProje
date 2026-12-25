@@ -5,10 +5,11 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(UIDocument))]
 public class Uygulama : MonoBehaviour
 {
+    [SerializeField] private MasaEkrani masa;
+
     private VisualElement masaAlani;
     private VisualElement programAlani;
     private Program program;
-    private MasaEkrani masa;
 
     private void OnEnable()
     {
@@ -19,7 +20,7 @@ public class Uygulama : MonoBehaviour
 
         Veritabani.AyarOku();
         program = new Program(programAlani, MasayiGoster);
-        masa = new MasaEkrani(masaAlani, program, ProgramiGoster);
+        masa.Kur(masaAlani, program, ProgramiGoster);
         Veritabani.MesajGeldi += program.HareketEkle;
         Veritabani.IslemYapildi += masa.IstegiKontrolEt;
         MasayiGoster();
