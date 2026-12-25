@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Assets/Resources/Arayuz/Stil.uss" />
+    <ui:VisualElement class="giris-zemin">
+        <ui:VisualElement class="giris-kutu">
+            <ui:Label text="e-Kütüphane" class="buyuk-baslik" />
+            <ui:Label text="Personel girişi" class="alt-baslik" />
+            <ui:TextField name="eposta" label="E-posta" />
+            <ui:TextField name="sifre" label="Şifre" />
+            <ui:Button name="giris" text="Giriş Yap" class="ana-dugme" />
+            <ui:Label name="mesaj" class="mesaj" />
+            <ui:Button name="ayar-ac" text="Bağlantı ayarları" class="link-dugme" />
+            <ui:VisualElement name="ayar-paneli" class="ayar-paneli">
+                <ui:TextField name="ayar-sunucu" label="Sunucu" />
+                <ui:TextField name="ayar-port" label="Port" />
+                <ui:TextField name="ayar-veritabani" label="Veritabanı" />
+                <ui:TextField name="ayar-kullanici" label="PostgreSQL kullanıcısı" />
+                <ui:TextField name="ayar-sifre" label="PostgreSQL şifresi" />
+                <ui:Button name="ayar-kaydet" text="Bağlantıyı dene ve kaydet" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Assets/Resources/Arayuz/Stil.uss" />
+    <ui:VisualElement class="ekran">
+        <ui:VisualElement class="sag-bolum">
+            <ui:VisualElement class="satir liste-ust">
+                <ui:Label text="Raporlar" class="ekran-basligi" />
+                <ui:Label name="mesaj" class="sayi" />
+                <ui:DropdownField name="rapor" class="rapor-secimi" />
+                <ui:Button name="yenile" text="Yenile" />
+            </ui:VisualElement>
+            <ui:MultiColumnListView name="tablo" class="tablo" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,40 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Assets/Resources/Arayuz/Stil.uss" />
+    <ui:VisualElement class="ekran">
+        <ui:VisualElement class="liste-bolumu">
+            <ui:VisualElement class="satir liste-ust">
+                <ui:Label text="Kitaplar" class="ekran-basligi" />
+                <ui:Label name="sayi" class="sayi" />
+                <ui:DropdownField name="kategori-filtre" class="filtre" />
+                <ui:TextField name="arama" label="Ara" class="arama" />
+                <ui:Button name="yeni" text="Yeni Kitap" class="ana-dugme" />
+            </ui:VisualElement>
+            <ui:MultiColumnListView name="tablo" class="tablo" />
+        </ui:VisualElement>
+        <ui:VisualElement class="form">
+            <ui:Label name="form-basligi" class="form-basligi" />
+            <ui:VisualElement name="form-alanlari">
+                <ui:TextField name="isbn" label="ISBN" />
+                <ui:TextField name="baslik" label="Kitap adı" />
+                <ui:DropdownField name="kategori" label="Kategori" />
+                <ui:DropdownField name="yayinevi" label="Yayınevi" />
+                <ui:VisualElement class="satir">
+                    <ui:TextField name="yil" label="Yıl" class="esit kisa" />
+                    <ui:TextField name="sayfa" label="Sayfa" class="esit kisa" />
+                    <ui:TextField name="raf" label="Raf" class="esit kisa" />
+                </ui:VisualElement>
+                <ui:Label text="Yazarlar" class="alan-basligi" />
+                <ui:ScrollView name="yazarlar" class="yazar-listesi" />
+            </ui:VisualElement>
+            <ui:VisualElement class="satir">
+                <ui:Label name="kopyalar" class="kopyalar" />
+                <ui:Button name="kopya-ekle" text="Kopya Ekle" />
+            </ui:VisualElement>
+            <ui:VisualElement class="satir form-dugmeleri">
+                <ui:Button name="sil" text="Sil" class="esit tehlike-dugme" />
+                <ui:Button name="kaydet" class="esit ana-dugme" />
+            </ui:VisualElement>
+            <ui:Label name="mesaj" class="mesaj" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Assets/Resources/Arayuz/Stil.uss" />
+    <ui:VisualElement class="ekran">
+        <ui:VisualElement class="liste-bolumu">
+            <ui:VisualElement class="satir liste-ust">
+                <ui:Label text="Üyeler" class="ekran-basligi" />
+                <ui:Label name="sayi" class="sayi" />
+                <ui:TextField name="arama" label="Ara" class="arama" />
+                <ui:Button name="yeni" text="Yeni Üye" class="ana-dugme" />
+            </ui:VisualElement>
+            <ui:MultiColumnListView name="tablo" class="tablo" />
+        </ui:VisualElement>
+        <ui:VisualElement class="form">
+            <ui:Label name="form-basligi" class="form-basligi" />
+            <ui:TextField name="ad" label="Ad" />
+            <ui:TextField name="soyad" label="Soyad" />
+            <ui:TextField name="eposta" label="E-posta" />
+            <ui:TextField name="telefon" label="Telefon" />
+            <ui:DropdownField name="tip" label="Üye tipi" />
+            <ui:TextField name="okul-no" label="Okul no" />
+            <ui:TextField name="sifre" label="Şifre" />
+            <ui:Toggle name="aktif" label="Aktif" />
+            <ui:VisualElement class="satir form-dugmeleri">
+                <ui:Button name="sil" text="Sil" class="esit tehlike-dugme" />
+                <ui:Button name="kaydet" class="esit ana-dugme" />
+            </ui:VisualElement>
+            <ui:Label name="mesaj" class="mesaj" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

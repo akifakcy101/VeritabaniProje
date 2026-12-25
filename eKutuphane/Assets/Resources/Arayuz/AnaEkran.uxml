@@ -1,0 +1,36 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Assets/Resources/Arayuz/Stil.uss" />
+    <ui:VisualElement class="ana-zemin">
+        <ui:VisualElement class="ust-cubuk">
+            <ui:Label text="e-Kütüphane" class="uygulama-adi" />
+            <ui:Label name="kullanici" class="kullanici" />
+            <ui:Button name="cikis" text="Çıkış" />
+        </ui:VisualElement>
+        <ui:VisualElement class="orta">
+            <ui:VisualElement class="menu">
+                <ui:Button name="menu-odunc" text="Ödünç / İade" class="menu-dugme" />
+                <ui:Button name="menu-uyeler" text="Üyeler" class="menu-dugme" />
+                <ui:Button name="menu-kitaplar" text="Kitaplar" class="menu-dugme" />
+                <ui:Button name="menu-yazarlar" text="Yazarlar" class="menu-dugme" />
+                <ui:Button name="menu-raporlar" text="Raporlar" class="menu-dugme" />
+            </ui:VisualElement>
+            <ui:VisualElement name="icerik" class="icerik" />
+        </ui:VisualElement>
+        <ui:VisualElement class="hareket-paneli">
+            <ui:VisualElement class="hareket-ust">
+                <ui:Label text="Veritabanı Hareketleri" class="hareket-baslik" />
+                <ui:Button name="hareket-temizle" text="Temizle" />
+            </ui:VisualElement>
+            <ui:ScrollView name="hareketler" class="hareketler" />
+        </ui:VisualElement>
+        <ui:VisualElement name="onay-penceresi" class="onay-perde">
+            <ui:VisualElement class="onay-kutu">
+                <ui:Label name="onay-metni" class="onay-metni" />
+                <ui:VisualElement class="satir">
+                    <ui:Button name="onay-hayir" text="Vazgeç" class="esit" />
+                    <ui:Button name="onay-evet" text="Evet" class="esit tehlike-dugme" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

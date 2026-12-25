@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Assets/Resources/Arayuz/Stil.uss" />
+    <ui:VisualElement class="ekran">
+        <ui:VisualElement class="form sol-form">
+            <ui:Label text="Üye Kartı" class="form-basligi" />
+            <ui:VisualElement class="satir">
+                <ui:TextField name="uye-no" label="Üye no" class="buyuyen" />
+                <ui:Button name="uye-getir" text="Oku" class="ana-dugme" />
+            </ui:VisualElement>
+            <ui:VisualElement name="uye-kutusu" class="uye-kutusu">
+                <ui:Label name="uye-adi" class="uye-adi" />
+                <ui:Label name="uye-bilgi" />
+                <ui:Button name="borc-ode" text="Cezayı Tahsil Et" />
+            </ui:VisualElement>
+            <ui:Label text="Kitap" class="form-basligi" />
+            <ui:TextField name="barkod" label="Barkod" />
+            <ui:VisualElement class="satir">
+                <ui:Button name="odunc-ver" text="Ödünç Ver" class="esit ana-dugme" />
+                <ui:Button name="iade-al" text="İade Al" class="esit" />
+            </ui:VisualElement>
+            <ui:Label name="mesaj" class="mesaj" />
+        </ui:VisualElement>
+        <ui:VisualElement class="sag-bolum">
+            <ui:Label text="Üyedeki Kitaplar" class="form-basligi" />
+            <ui:MultiColumnListView name="oduncler" class="tablo" />
+            <ui:VisualElement class="satir rezervasyon-ust">
+                <ui:Label text="Rezervasyonlar" class="form-basligi buyuyen" />
+                <ui:DropdownField name="rezervasyon-kitabi" class="rezervasyon-kitabi" />
+                <ui:Button name="rezerve-et" text="Rezerve Et" />
+                <ui:Button name="rezervasyon-iptal" text="İptal Et" class="tehlike-dugme" />
+            </ui:VisualElement>
+            <ui:MultiColumnListView name="rezervasyonlar" class="tablo" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
