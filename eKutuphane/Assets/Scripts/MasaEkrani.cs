@@ -324,11 +324,10 @@ public class MasaEkrani : MonoBehaviour
     {
         if (ziyaretci == null || gidiyor)
             return;
-        if (ziyaretci.Istekler[istekSirasi].Kart == "kimlik")
-            program.KimlikOkut(ziyaretci.Kimlik);
-        else
-            program.KartOkut(ziyaretci.UyeNo);
-        Okundu("Kart okundu: " + ziyaretci.AdSoyad);
+        string engel = ziyaretci.Istekler[istekSirasi].Kart == "kimlik"
+            ? program.KimlikOkut(ziyaretci.Kimlik)
+            : program.KartOkut(ziyaretci.UyeNo);
+        OkumaSonucu(engel, "Kart okundu: " + ziyaretci.AdSoyad);
     }
 
     private void KitapOkut()
@@ -336,12 +335,17 @@ public class MasaEkrani : MonoBehaviour
         if (ziyaretci == null || gidiyor)
             return;
         var istek = ziyaretci.Istekler[istekSirasi];
-        program.BarkodOkut(istek.Barkod);
-        Okundu("Barkod okundu: " + istek.Barkod);
+        OkumaSonucu(program.BarkodOkut(istek.Barkod), "Barkod okundu: " + istek.Barkod);
     }
 
-    private void Okundu(string metin)
+    // Okuma yapılamadıysa ses çıkmaz, ışık yanmaz, nedeni yazar
+    private void OkumaSonucu(string engel, string metin)
     {
+        if (engel != null)
+        {
+            ipucu.text = engel;
+            return;
+        }
         ipucu.text = metin + ". İşlem için bilgisayara tıklayın.";
         okuyucu.sprite = okuyucuDolu;
         ses.PlayOneShot(okumaSesi);

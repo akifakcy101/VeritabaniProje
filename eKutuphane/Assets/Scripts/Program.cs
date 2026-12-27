@@ -14,8 +14,8 @@ public class Program
     private Label onayMetni;
     private Label istek;
     private Action onayIslemi;
-    private Action bekleyenOkuma;   // giriş yapılmadan okutulan kart veya kitap
-    private OduncEkrani oduncEkrani;
+    private OduncEkrani oduncEkrani;     // o ekran açık değilse null
+    private UyelerEkrani uyelerEkrani;
     private string istekMetni = "";
 
     public Program(VisualElement kok, Action masayaDon)
@@ -39,46 +39,51 @@ public class Program
         hareketler = null;
         istek = null;
         oduncEkrani = null;
+        uyelerEkrani = null;
         var ekran = EkranYukle(kok, "Giris");
         ekran.Q<Button>("masaya-don").clicked += masayaDon;
         new GirisEkrani(ekran, AnaEkraniGoster);
     }
 
-    // Masada okutulan üye kartı
-    public void KartOkut(int uyeNo)
+    // Okutulan kart ve kitaplar yalnızca açık olan ekrana yazılır, ekran kendiliğinden açılmaz.
+    // Okuma yapılamazsa nedeni döner, okunduysa null döner.
+    public string KartOkut(int uyeNo)
     {
-        Oku(() =>
-        {
-            OduncHazirla();
+        string engel = OkumaEngeli(oduncEkrani != null, "Ödünç / İade");
+        if (engel == null)
             oduncEkrani.KartOkut(uyeNo);
-        });
+        return engel;
     }
 
-    // Masada okutulan kitap barkodu
-    public void BarkodOkut(string barkod)
+    public string BarkodOkut(string barkod)
     {
-        Oku(() =>
-        {
-            OduncHazirla();
+        string engel = OkumaEngeli(oduncEkrani != null, "Ödünç / İade");
+        if (engel == null)
             oduncEkrani.BarkodOkut(barkod);
-        });
+        return engel;
     }
 
-    // Masada okutulan kimlik, yeni üye formunu doldurur
-    public void KimlikOkut(Uye kimlik)
+    // Kimlik, Üyeler ekranındaki yeni üye formunu doldurur
+    public string KimlikOkut(Uye kimlik)
     {
-        Oku(() =>
-        {
-            MenuSec("menu-uyeler");
-            new UyelerEkrani(EkranYukle(icerik, "Uyeler"), OnaySor).KimlikDoldur(kimlik);
-        });
+        string engel = OkumaEngeli(uyelerEkrani != null, "Üyeler");
+        if (engel == null)
+            uyelerEkrani.KimlikDoldur(kimlik);
+        return engel;
+    }
+
+    private static string OkumaEngeli(bool ekranAcik, string ekranAdi)
+    {
+        if (!Oturum.Acik)
+            return "Okunmadı. Önce bilgisayardan giriş yapın.";
+        return ekranAcik ? null : "Okunmadı. Önce programda " + ekranAdi + " ekranını açın.";
     }
 
     // Önceki ziyaretçinin kartı yeni ziyaretçiye karışmasın
     public void YeniZiyaretci()
     {
-        oduncEkrani = null;
-        bekleyenOkuma = null;
+        if (oduncEkrani != null)
+            OduncGoster();
     }
 
     // Ziyaretçinin isteği üst çubukta görünür
@@ -87,20 +92,6 @@ public class Program
         istekMetni = metin;
         if (istek != null)
             istek.text = metin;
-    }
-
-    private void Oku(Action islem)
-    {
-        if (Oturum.Acik)
-            islem();
-        else
-            bekleyenOkuma += islem;
-    }
-
-    private void OduncHazirla()
-    {
-        if (oduncEkrani == null)
-            OduncGoster();
     }
 
     private void OduncGoster()
@@ -128,7 +119,7 @@ public class Program
         };
         menu = ekran.Q("menu");
         MenuBagla("menu-odunc", OduncGoster);
-        MenuBagla("menu-uyeler", () => new UyelerEkrani(EkranYukle(icerik, "Uyeler"), OnaySor));
+        MenuBagla("menu-uyeler", () => uyelerEkrani = new UyelerEkrani(EkranYukle(icerik, "Uyeler"), OnaySor));
         MenuBagla("menu-kitaplar", () => new KitaplarEkrani(EkranYukle(icerik, "Kitaplar"), OnaySor));
         MenuBagla("menu-yazarlar", () => new YazarlarEkrani(EkranYukle(icerik, "Yazarlar"), OnaySor));
         MenuBagla("menu-raporlar", () => new RaporlarEkrani(EkranYukle(icerik, "Raporlar")));
@@ -149,13 +140,6 @@ public class Program
         onayPenceresi.style.display = DisplayStyle.None;
 
         OduncGoster();
-
-        if (bekleyenOkuma != null)
-        {
-            var okuma = bekleyenOkuma;
-            bekleyenOkuma = null;
-            okuma();
-        }
     }
 
     private void MenuBagla(string ad, Action ekraniAc)
@@ -171,6 +155,7 @@ public class Program
     private void MenuSec(string ad)
     {
         oduncEkrani = null;
+        uyelerEkrani = null;
         foreach (var dugme in menu.Children())
             dugme.EnableInClassList("menu-secili", dugme.name == ad);
     }
