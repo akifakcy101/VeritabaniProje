@@ -38,10 +38,11 @@ CREATE TABLE kullanici (
     ad            VARCHAR(50)  NOT NULL,
     soyad         VARCHAR(50)  NOT NULL,
     eposta        VARCHAR(100) NOT NULL UNIQUE CHECK (eposta ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
-    sifre_hash    TEXT         NOT NULL,
+    sifre_hash    TEXT,        -- üyeler programa girmediği için şifreleri yoktur
     telefon       VARCHAR(15)  CHECK (telefon ~ '^[0-9+ ]{10,15}$'),
     kayit_tarihi  TIMESTAMP    NOT NULL DEFAULT now(),
-    aktif         BOOLEAN      NOT NULL DEFAULT TRUE
+    aktif         BOOLEAN      NOT NULL DEFAULT TRUE,
+    CONSTRAINT kullanici_sifre_check CHECK (rol_id = 3 OR sifre_hash IS NOT NULL)   -- personelin şifresi zorunlu
 );
 
 -- Üye, kullanıcının alt tipidir (rolü "Üye" olan kullanıcıya ait ek bilgiler, 1:1)

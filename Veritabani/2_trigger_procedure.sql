@@ -121,19 +121,17 @@ FOR EACH ROW EXECUTE FUNCTION trg_f_islem_log('kullanici_id');
 -- 3. STORED PROCEDURE VE FONKSİYONLAR
 -- =====================================================================
 
--- P1: Yeni üye ekle (kullanici + uye tek işlemde, şifre bcrypt ile)
+-- P1: Yeni üye ekle (kullanici + uye tek işlemde, üyenin şifresi olmaz)
+DROP PROCEDURE IF EXISTS sp_uye_ekle(VARCHAR, VARCHAR, VARCHAR, TEXT, VARCHAR, SMALLINT, VARCHAR, INT);   -- şifreli eski sürüm
 CREATE OR REPLACE PROCEDURE sp_uye_ekle(
-    p_ad VARCHAR, p_soyad VARCHAR, p_eposta VARCHAR, p_sifre TEXT,
+    p_ad VARCHAR, p_soyad VARCHAR, p_eposta VARCHAR,
     p_telefon VARCHAR, p_uye_tipi_id SMALLINT, p_okul_no VARCHAR,
     INOUT p_kullanici_id INT DEFAULT NULL)
 LANGUAGE plpgsql AS $$
 BEGIN
     RAISE NOTICE 'PROCEDURE sp_uye_ekle çalıştı';
-    IF length(p_sifre) < 6 THEN
-        RAISE EXCEPTION 'Şifre en az 6 karakter olmalıdır.';
-    END IF;
-    INSERT INTO kullanici (rol_id, ad, soyad, eposta, sifre_hash, telefon)
-    VALUES (3, p_ad, p_soyad, lower(p_eposta), crypt(p_sifre, gen_salt('bf')), p_telefon)
+    INSERT INTO kullanici (rol_id, ad, soyad, eposta, telefon)
+    VALUES (3, p_ad, p_soyad, lower(p_eposta), p_telefon)
     RETURNING kullanici_id INTO p_kullanici_id;
     INSERT INTO uye (kullanici_id, uye_tipi_id, okul_no)
     VALUES (p_kullanici_id, p_uye_tipi_id, p_okul_no);

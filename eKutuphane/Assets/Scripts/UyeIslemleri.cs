@@ -82,13 +82,9 @@ public static class UyeIslemleri
         return liste;
     }
 
-    public static void Ekle(Uye uye, string sifre)
+    public static void Ekle(Uye uye)
     {
-        Veritabani.Calistir("CALL sp_uye_ekle(@ad, @soyad, @eposta, @sifre, @telefon, @tip, @okul, NULL)", komut =>
-        {
-            BilgileriEkle(komut, uye);
-            komut.Parameters.AddWithValue("sifre", sifre);
-        });
+        Veritabani.Calistir("CALL sp_uye_ekle(@ad, @soyad, @eposta, @telefon, @tip, @okul, NULL)", komut => BilgileriEkle(komut, uye));
     }
 
     public static void Guncelle(Uye uye)

@@ -7,7 +7,7 @@ public class UyelerEkrani
 {
     private readonly Action<string, Action> onaySor;
     private readonly MultiColumnListView tablo;
-    private readonly TextField arama, ad, soyad, eposta, telefon, okulNo, sifre;
+    private readonly TextField arama, ad, soyad, eposta, telefon, okulNo;
     private readonly DropdownField tip;
     private readonly Toggle aktif;
     private readonly Label formBasligi, mesaj, sayi;
@@ -27,7 +27,6 @@ public class UyelerEkrani
         eposta = ekran.Q<TextField>("eposta");
         telefon = ekran.Q<TextField>("telefon");
         okulNo = ekran.Q<TextField>("okul-no");
-        sifre = ekran.Q<TextField>("sifre");
         tip = ekran.Q<DropdownField>("tip");
         aktif = ekran.Q<Toggle>("aktif");
         formBasligi = ekran.Q<Label>("form-basligi");
@@ -35,7 +34,6 @@ public class UyelerEkrani
         sayi = ekran.Q<Label>("sayi");
         kaydet = ekran.Q<Button>("kaydet");
         sil = ekran.Q<Button>("sil");
-        sifre.isPasswordField = true;
 
         Arayuz.TabloAyarla(tablo);
         Arayuz.SutunEkle(tablo, "No", 50, i => uyeler[i].Id.ToString());
@@ -66,7 +64,7 @@ public class UyelerEkrani
         Listele();
     }
 
-    // Okutulan kimlikteki bilgileri yeni üye formuna yazar, şifre elle girilir
+    // Okutulan kimlikteki bilgileri yeni üye formuna yazar
     public void KimlikDoldur(Uye kimlik)
     {
         YeniUye();
@@ -75,7 +73,7 @@ public class UyelerEkrani
         eposta.value = kimlik.Eposta;
         telefon.value = kimlik.Telefon;
         okulNo.value = kimlik.OkulNo;
-        MesajYaz("Kimlik okundu, üye tipini seçip şifre girin.", true);
+        MesajYaz("Kimlik okundu, üye tipini seçip Ekle'ye basın.", true);
     }
 
     private void Listele()
@@ -118,14 +116,12 @@ public class UyelerEkrani
         kaydet.text = yeni ? "Ekle" : "Güncelle";
         sil.style.display = yeni ? DisplayStyle.None : DisplayStyle.Flex;
         aktif.style.display = yeni ? DisplayStyle.None : DisplayStyle.Flex;
-        sifre.style.display = yeni ? DisplayStyle.Flex : DisplayStyle.None;
 
         ad.value = yeni ? "" : uye.Ad;
         soyad.value = yeni ? "" : uye.Soyad;
         eposta.value = yeni ? "" : uye.Eposta;
         telefon.value = yeni ? "" : uye.Telefon;
         okulNo.value = yeni ? "" : uye.OkulNo;
-        sifre.value = "";
         aktif.value = yeni || uye.Aktif;
         tip.index = yeni ? 0 : tipler.FindIndex(t => t.Id == uye.TipId);
     }
@@ -156,7 +152,7 @@ public class UyelerEkrani
         };
 
         if (secili == null)
-            Uygula(() => UyeIslemleri.Ekle(uye, sifre.value), "Üye eklendi.");
+            Uygula(() => UyeIslemleri.Ekle(uye), "Üye eklendi.");
         else
             Uygula(() => UyeIslemleri.Guncelle(uye), "Üye güncellendi.");
     }

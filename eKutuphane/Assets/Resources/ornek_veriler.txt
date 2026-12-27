@@ -21,12 +21,12 @@ INSERT INTO kullanici (rol_id, ad, soyad, eposta, sifre_hash, telefon) VALUES
     (2, 'Akif',    'Akçay',      'akif.akcay@ekutuphane.edu.tr', crypt('Gorevli123!', gen_salt('bf')), '03125550002'),
     (2, 'Mehmet',  'Demir',      'mehmet.demir@ekutuphane.edu.tr', crypt('Gorevli123!', gen_salt('bf')), '03125550003');
 
--- Üyeler procedure ile eklenir (şifre: Uye123!)
-CALL sp_uye_ekle('Elif',   'Yıldız', 'elif.yildiz@gazi.edu.tr',   'Uye123!', '05325550004', 1::SMALLINT, '21118080001');
-CALL sp_uye_ekle('Can',    'Öztürk', 'can.ozturk@gazi.edu.tr',    'Uye123!', '05325550005', 1::SMALLINT, '21118080002');
-CALL sp_uye_ekle('Zeynep', 'Arslan', 'zeynep.arslan@gazi.edu.tr', 'Uye123!', '05325550006', 1::SMALLINT, '21118080003');
-CALL sp_uye_ekle('Ali',    'Şahin',  'ali.sahin@gazi.edu.tr',     'Uye123!', '05325550007', 2::SMALLINT, NULL);
-CALL sp_uye_ekle('Fatma',  'Çelik',  'fatma.celik@gazi.edu.tr',   'Uye123!', '05325550008', 3::SMALLINT, NULL);
+-- Üyeler procedure ile eklenir (programa girmezler, şifreleri yoktur)
+CALL sp_uye_ekle('Elif',   'Yıldız', 'elif.yildiz@gazi.edu.tr', '05325550004', 1::SMALLINT, '21118080001');
+CALL sp_uye_ekle('Can',    'Öztürk', 'can.ozturk@gazi.edu.tr', '05325550005', 1::SMALLINT, '21118080002');
+CALL sp_uye_ekle('Zeynep', 'Arslan', 'zeynep.arslan@gazi.edu.tr', '05325550006', 1::SMALLINT, '21118080003');
+CALL sp_uye_ekle('Ali',    'Şahin',  'ali.sahin@gazi.edu.tr', '05325550007', 2::SMALLINT, NULL);
+CALL sp_uye_ekle('Fatma',  'Çelik',  'fatma.celik@gazi.edu.tr', '05325550008', 3::SMALLINT, NULL);
 
 INSERT INTO yayinevi (ad, sehir) VALUES
     ('İletişim Yayınları', 'İstanbul'),

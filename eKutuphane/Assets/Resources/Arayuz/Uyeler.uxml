@@ -18,7 +18,6 @@
             <ui:TextField name="telefon" label="Telefon" />
             <ui:DropdownField name="tip" label="Üye tipi" />
             <ui:TextField name="okul-no" label="Okul no" />
-            <ui:TextField name="sifre" label="Şifre" />
             <ui:Toggle name="aktif" label="Aktif" />
             <ui:VisualElement class="satir form-dugmeleri">
                 <ui:Button name="sil" text="Sil" class="esit tehlike-dugme" />
