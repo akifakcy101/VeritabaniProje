@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -24,7 +23,6 @@ public class MasaEkrani : MonoBehaviour
     [SerializeField] private TextMesh kitapAdi;
 
     [Header("Çizimler")]
-    [SerializeField] private Sprite[] ziyaretciCizimleri;
     [SerializeField] private Sprite uyeKarti;
     [SerializeField] private Sprite kimlik;
     [SerializeField] private Sprite okuyucuBos;
@@ -33,7 +31,7 @@ public class MasaEkrani : MonoBehaviour
     private Program program;
     private Action programiAc;
     private VisualElement balon, baslangic, modlar, sifirlaOnay;
-    private Label balonAd, balonMetin, ipucu, modYazisi, baslangicMesaji;
+    private Label balonAd, balonMetin, liste, ipucu, modYazisi, baslangicMesaji;
     private Button gonder, devam;
 
     private Mod mod = Mod.Serbest;
@@ -69,6 +67,7 @@ public class MasaEkrani : MonoBehaviour
         sifirlaOnay = ekran.Q("sifirla-onay");
         balonAd = ekran.Q<Label>("balon-ad");
         balonMetin = ekran.Q<Label>("balon-metin");
+        liste = ekran.Q<Label>("liste");
         ipucu = ekran.Q<Label>("ipucu");
         modYazisi = ekran.Q<Label>("mod");
         baslangicMesaji = ekran.Q<Label>("baslangic-mesaj");
@@ -279,14 +278,14 @@ public class MasaEkrani : MonoBehaviour
 
         if (ziyaretci == null)
         {
-            ipucu.text = "Senaryo bitti. Yönetici girişiyle kitap, yazar ve işlem günlüğü gösterilebilir.";
+            ipucu.text = "Senaryo bitti. Raporlar ve Tablolar ekranları gösterilebilir.";
             return;
         }
 
         gidiyor = false;
         istekSirasi = 0;
         program.YeniZiyaretci();
-        ziyaretciResmi.sprite = ziyaretciCizimleri.First(c => c.name == ziyaretci.Resim);
+        ziyaretciResmi.sprite = Resources.Load<Sprite>("Cizimler/" + ziyaretci.Resim);
         StartCoroutine(Yuru(true, IstegiGoster));
     }
 
@@ -316,8 +315,20 @@ public class MasaEkrani : MonoBehaviour
 
         kitap.gameObject.SetActive(istek.Barkod != "");
         kitapAdi.text = istek.KitapAdi;
-        ipucu.text = istek.Barkod != "" ? "Kartı ve kitabı okuyucunun üstüne sürükleyin." : "Kartı okuyucunun üstüne sürükleyin.";
+        ListeGoster(ziyaretci.Liste);
+        if (ziyaretci.Liste != "")
+            ipucu.text = Oturum.Yonetici ? "Bilgisayara tıklayıp listedekileri ekleyin." : "Bilgisayardan yönetici olarak giriş yapıp listedekileri ekleyin.";
+        else
+            ipucu.text = istek.Barkod != "" ? "Kartı ve kitabı okuyucunun üstüne sürükleyin." : "Kartı okuyucunun üstüne sürükleyin.";
         program.IstekYaz(ziyaretci.AdSoyad + ": " + istek.Metin);
+    }
+
+    // Görevlinin listesi hem masada hem programda görünür
+    private void ListeGoster(string metin)
+    {
+        liste.text = metin;
+        Arayuz.Goster(liste, metin != "");
+        program.ListeYaz(metin);
     }
 
     private void KartOkut()
@@ -358,11 +369,13 @@ public class MasaEkrani : MonoBehaviour
         if (ziyaretci == null || gidiyor || !ziyaretci.Istekler[istekSirasi].Tamam())
             return;
 
-        if (istekSirasi + 1 < ziyaretci.Istekler.Count)
-        {
+        // Sıradaki istek önceden yapılmışsa onu da geçer
+        do
             istekSirasi++;
+        while (istekSirasi < ziyaretci.Istekler.Count && ziyaretci.Istekler[istekSirasi].Tamam());
+
+        if (istekSirasi < ziyaretci.Istekler.Count)
             IstegiGoster();
-        }
         else
         {
             gidiyor = true;
@@ -404,6 +417,7 @@ public class MasaEkrani : MonoBehaviour
         kart.transform.position = kartYeri;
         kitap.transform.position = kitapYeri;
         Arayuz.Goster(gonder, false);
+        ListeGoster("");
         ipucu.text = "";
         program.IstekYaz("");
     }

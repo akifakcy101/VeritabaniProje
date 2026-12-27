@@ -113,7 +113,6 @@ public static class ProjeKurulumu
         Ata(ekran, "kartBilgi1", bilgi1);
         Ata(ekran, "kartBilgi2", bilgi2);
         Ata(ekran, "kitapAdi", kitapAdi);
-        Ata(ekran, "ziyaretciCizimleri", Cizim("burak"), Cizim("can"), Cizim("zeynep"), Cizim("elif"));
         Ata(ekran, "uyeKarti", Cizim("uye_kartı"));
         Ata(ekran, "kimlik", Cizim("kimlik"));
         Ata(ekran, "okuyucuBos", Cizim("kart_okuyucu_bos"));

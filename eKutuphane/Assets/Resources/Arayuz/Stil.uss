@@ -59,7 +59,8 @@
 .icerik { flex-grow: 1; flex-shrink: 1; min-width: 0; }
 
 /* Veritabanı hareketleri */
-.hareket-paneli { border-top-width: 1px; border-top-color: rgb(92, 68, 51); height: 210px; flex-shrink: 0; padding: 6px 14px; background-color: rgb(22, 16, 12); }
+.alt-bolum { flex-direction: row; flex-shrink: 0; }
+.hareket-paneli { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; border-top-width: 1px; border-top-color: rgb(92, 68, 51); height: 210px; padding: 6px 14px; background-color: rgb(22, 16, 12); }
 .hareket-ust { flex-direction: row; align-items: center; }
 .hareket-ust .unity-button { font-size: 16px; padding: 4px 12px; }
 .hareket-baslik { flex-grow: 1; -unity-font-style: bold; }
@@ -134,6 +135,10 @@
 .devam-dugme { margin-bottom: 22px; background-color: rgb(64, 106, 60); }
 .devam-dugme:hover { background-color: rgb(80, 126, 74); }
 .aciklama { font-size: 18px; margin: 0 6px 14px 6px; white-space: normal; color: rgb(190, 170, 145); }
+
+/* Görevlinin getirdiği kitap listesi */
+.liste-kagidi { width: 440px; padding: 10px 16px; font-size: 18px; white-space: normal; color: rgb(30, 34, 40); border-width: 2px; border-color: rgb(30, 34, 40); background-color: rgb(255, 250, 240); }
+.masadaki-liste { position: absolute; left: 560px; top: 845px; }
 
 /* Başlıklar pirinç rengi */
 .buyuk-baslik, .uygulama-adi, .ekran-basligi, .form-basligi, .hareket-baslik { color: rgb(226, 182, 112); }

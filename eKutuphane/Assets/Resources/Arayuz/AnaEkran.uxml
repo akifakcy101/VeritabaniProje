@@ -19,12 +19,15 @@
             </ui:VisualElement>
             <ui:VisualElement name="icerik" class="icerik" />
         </ui:VisualElement>
-        <ui:VisualElement class="hareket-paneli">
-            <ui:VisualElement class="hareket-ust">
-                <ui:Label text="Veritabanı Hareketleri" class="hareket-baslik" />
-                <ui:Button name="hareket-temizle" text="Temizle" />
+        <ui:VisualElement class="alt-bolum">
+            <ui:VisualElement class="hareket-paneli">
+                <ui:VisualElement class="hareket-ust">
+                    <ui:Label text="Veritabanı Hareketleri" class="hareket-baslik" />
+                    <ui:Button name="hareket-temizle" text="Temizle" />
+                </ui:VisualElement>
+                <ui:ScrollView name="hareketler" class="hareketler" />
             </ui:VisualElement>
-            <ui:ScrollView name="hareketler" class="hareketler" />
+            <ui:Label name="liste" class="liste-kagidi" />
         </ui:VisualElement>
         <ui:VisualElement name="onay-penceresi" class="onay-perde">
             <ui:VisualElement class="onay-kutu">

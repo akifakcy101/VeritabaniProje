@@ -5,6 +5,7 @@
             <ui:Label name="balon-ad" class="balon-ad" />
             <ui:Label name="balon-metin" class="balon-metin" />
         </ui:VisualElement>
+        <ui:Label name="liste" class="liste-kagidi masadaki-liste" />
         <ui:Label name="ipucu" class="masa-ipucu" />
         <ui:VisualElement class="masa-ust">
             <ui:Label name="mod" />

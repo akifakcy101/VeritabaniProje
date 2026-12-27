@@ -16,7 +16,15 @@ public class Ziyaretci
     public string Resim;
     public int UyeNo;
     public Uye Kimlik;
+    public string Liste = "";      // görevlinin getirdiği yeni kitap listesi
     public List<Istek> Istekler = new List<Istek>();
+}
+
+// Görevlinin sisteme eklenmesini istediği kitap ve yazarı
+public class YeniKitap
+{
+    public string YazarAd, YazarSoyad, DogumYili, Ulke;
+    public string Baslik, Isbn, Yayinevi, Yil, Kategori, Sayfa, Raf;
 }
 
 // Senaryodaki ve rastgele gelen ziyaretçileri hazırlar
@@ -26,6 +34,15 @@ public static class ZiyaretciUretici
     private static readonly string[] resimler = { "elif", "can", "zeynep", "burak" };
     private static readonly string[] adlar = { "Emre", "Selin", "Deniz", "Merve", "Kerem", "Ece", "Onur", "Buse" };
     private static readonly string[] soyadlar = { "Aydın", "Koç", "Polat", "Güneş", "Aslan", "Erdem", "Yavuz", "Tekin" };
+
+    // Yayınevi ve kategoriler örnek verilerdekilerle aynı, ISBN'ler örnek amaçlıdır
+    private static readonly YeniKitap[] yeniKitaplar =
+    {
+        new YeniKitap { YazarAd = "Yaşar", YazarSoyad = "Kemal", DogumYili = "1923", Ulke = "Türkiye", Baslik = "İnce Memed", Isbn = "9789750000103", Yayinevi = "Yapı Kredi Yayınları", Yil = "1955", Kategori = "Roman", Sayfa = "436", Raf = "A-04" },
+        new YeniKitap { YazarAd = "İhsan Oktay", YazarSoyad = "Anar", DogumYili = "1960", Ulke = "Türkiye", Baslik = "Puslu Kıtalar Atlası", Isbn = "9789750000110", Yayinevi = "İletişim Yayınları", Yil = "1995", Kategori = "Roman", Sayfa = "238", Raf = "A-05" },
+        new YeniKitap { YazarAd = "Orhan", YazarSoyad = "Pamuk", DogumYili = "1952", Ulke = "Türkiye", Baslik = "Kara Kitap", Isbn = "9789750000127", Yayinevi = "Yapı Kredi Yayınları", Yil = "1990", Kategori = "Roman", Sayfa = "480", Raf = "A-06" },
+        new YeniKitap { YazarAd = "Andrew S.", YazarSoyad = "Tanenbaum", DogumYili = "1944", Ulke = "ABD", Baslik = "Modern Operating Systems", Isbn = "9780000000134", Yayinevi = "Pearson", Yil = "2014", Kategori = "Bilgisayar Bilimleri", Sayfa = "1136", Raf = "C-40" }
+    };
 
     // Örnek verilere göre sırayla gelen ziyaretçiler
     public static List<Ziyaretci> Senaryo()
@@ -43,19 +60,20 @@ public static class ZiyaretciUretici
         elif.Istekler.Add(IadeIstegi("B000701", "Clean Code", "Merhaba, bu kitabı getirdim ama biraz geciktim."));
         elif.Istekler.Add(OduncIstegi(elif, "B000301", "Saatleri Ayarlama Enstitüsü", "Bu kitabı da ödünç alabilir miyim?"));
 
-        return new List<Ziyaretci> { burak, can, zeynep, elif };
+        return new List<Ziyaretci> { burak, can, zeynep, elif, Gorevli(yeniKitaplar[0]) };
     }
 
     // Veritabanındaki duruma uygun rastgele bir ziyaretçi
     public static Ziyaretci Rastgele()
     {
-        switch (rastgele.Next(6))
+        switch (rastgele.Next(7))
         {
             case 0: return RastgeleYeniUye();
             case 1: return RastgeleIade() ?? RastgeleOdunc() ?? RastgeleYeniUye();
             case 2: return RastgeleRezervasyon() ?? RastgeleOdunc() ?? RastgeleYeniUye();
             case 3: return RastgeleBorc() ?? RastgeleIade() ?? RastgeleYeniUye();
             case 4: return RastgeleAyrilan() ?? RastgeleOdunc() ?? RastgeleYeniUye();
+            case 5: return RastgeleGorevli() ?? RastgeleOdunc() ?? RastgeleYeniUye();
             default: return RastgeleOdunc() ?? RastgeleYeniUye();
         }
     }
@@ -150,6 +168,51 @@ public static class ZiyaretciUretici
                               "WHERE NOT c.odendi AND o.uye_id = " + z.UyeNo) == 0
         });
         return z;
+    }
+
+    // Listedeki kitaplardan sistemde olmayan birini getirir
+    private static Ziyaretci RastgeleGorevli()
+    {
+        var eksikler = Array.FindAll(yeniKitaplar, k => !KitapVar(k));
+        return eksikler.Length == 0 ? null : Gorevli(eksikler[rastgele.Next(eksikler.Length)]);
+    }
+
+    private static Ziyaretci Gorevli(YeniKitap k)
+    {
+        var z = new Ziyaretci
+        {
+            AdSoyad = "Mehmet Demir (Görevli)",
+            Resim = "gorevli",
+            Liste = "YENİ KİTAP LİSTESİ\n" +
+                    "Yazar: " + k.YazarAd + " " + k.YazarSoyad + " (" + k.DogumYili + ", " + k.Ulke + ")\n" +
+                    "Kitap: " + k.Baslik + "\n" +
+                    "ISBN: " + k.Isbn + "\n" +
+                    "Yayınevi: " + k.Yayinevi + ", " + k.Yil + "\n" +
+                    "Kategori: " + k.Kategori + "\n" +
+                    "Sayfa: " + k.Sayfa + "     Raf: " + k.Raf
+        };
+        if (!YazarVar(k))
+            z.Istekler.Add(new Istek
+            {
+                Metin = "Merhaba, yeni kitap geldi. Önce yazarını sisteme ekler misin?",
+                Tamam = () => YazarVar(k)
+            });
+        z.Istekler.Add(new Istek
+        {
+            Metin = "Yazar sistemde var. Şimdi de " + k.Baslik + " kitabını ekler misin?",
+            Tamam = () => KitapVar(k)
+        });
+        return z;
+    }
+
+    private static bool YazarVar(YeniKitap k)
+    {
+        return Say("SELECT count(*) FROM yazar WHERE ad = '" + k.YazarAd + "' AND soyad = '" + k.YazarSoyad + "'") > 0;
+    }
+
+    private static bool KitapVar(YeniKitap k)
+    {
+        return Say("SELECT count(*) FROM kitap WHERE isbn = '" + k.Isbn + "'") > 0;
     }
 
     private static Ziyaretci UyeZiyaretci(string[] satir)

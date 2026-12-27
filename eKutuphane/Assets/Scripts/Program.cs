@@ -13,10 +13,12 @@ public class Program
     private VisualElement onayPenceresi;
     private Label onayMetni;
     private Label istek;
+    private Label liste;
     private Action onayIslemi;
     private OduncEkrani oduncEkrani;     // o ekran açık değilse null
     private UyelerEkrani uyelerEkrani;
     private string istekMetni = "";
+    private string listeMetni = "";
 
     public Program(VisualElement kok, Action masayaDon)
     {
@@ -38,6 +40,7 @@ public class Program
     {
         hareketler = null;
         istek = null;
+        liste = null;
         oduncEkrani = null;
         uyelerEkrani = null;
         var ekran = EkranYukle(kok, "Giris");
@@ -94,6 +97,16 @@ public class Program
             istek.text = metin;
     }
 
+    // Görevlinin getirdiği yeni kitap listesi programın altında da görünür
+    public void ListeYaz(string metin)
+    {
+        listeMetni = metin;
+        if (liste == null)
+            return;
+        liste.text = metin;
+        Arayuz.Goster(liste, metin != "");
+    }
+
     private void OduncGoster()
     {
         MenuSec("menu-odunc");
@@ -111,6 +124,8 @@ public class Program
         ekran.Q<Label>("kullanici").text = Oturum.AdSoyad + " (" + Oturum.Rol + ")";
         istek = ekran.Q<Label>("istek");
         istek.text = istekMetni;
+        liste = ekran.Q<Label>("liste");
+        ListeYaz(listeMetni);
         ekran.Q<Button>("masaya-don").clicked += masayaDon;
         ekran.Q<Button>("cikis").clicked += () =>
         {
