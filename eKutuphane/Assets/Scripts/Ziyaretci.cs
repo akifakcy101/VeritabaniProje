@@ -38,9 +38,9 @@ public static class ZiyaretciUretici
     // Yayınevi ve kategoriler örnek verilerdekilerle aynı, ISBN'ler örnek amaçlıdır
     private static readonly YeniKitap[] yeniKitaplar =
     {
-        new YeniKitap { YazarAd = "Yaşar", YazarSoyad = "Kemal", DogumYili = "1923", Ulke = "Türkiye", Baslik = "İnce Memed", Isbn = "9789750000103", Yayinevi = "Yapı Kredi Yayınları", Yil = "1955", Kategori = "Roman", Sayfa = "436", Raf = "A-04" },
-        new YeniKitap { YazarAd = "İhsan Oktay", YazarSoyad = "Anar", DogumYili = "1960", Ulke = "Türkiye", Baslik = "Puslu Kıtalar Atlası", Isbn = "9789750000110", Yayinevi = "İletişim Yayınları", Yil = "1995", Kategori = "Roman", Sayfa = "238", Raf = "A-05" },
-        new YeniKitap { YazarAd = "Orhan", YazarSoyad = "Pamuk", DogumYili = "1952", Ulke = "Türkiye", Baslik = "Kara Kitap", Isbn = "9789750000127", Yayinevi = "Yapı Kredi Yayınları", Yil = "1990", Kategori = "Roman", Sayfa = "480", Raf = "A-06" },
+        new YeniKitap { YazarAd = "Paulo", YazarSoyad = "Coelho", DogumYili = "1947", Ulke = "Brezilya", Baslik = "Simyacı", Isbn = "9123412341234", Yayinevi = "Can Yayınları", Yil = "1988", Kategori = "Roman", Sayfa = "184", Raf = "A-04" },
+        new YeniKitap { YazarAd = "Frank", YazarSoyad = "Herbert", DogumYili = "1920", Ulke = "ABD", Baslik = "Dune", Isbn = "9789750000110", Yayinevi = "İthaki Yayınları", Yil = "1965", Kategori = "Bilim Kurgu", Sayfa = "712", Raf = "A-05" },
+        new YeniKitap { YazarAd = "Albert", YazarSoyad = "Camus", DogumYili = "1913", Ulke = "Fransa", Baslik = "Yabancı", Isbn = "9789750000127", Yayinevi = "Can Yayınları", Yil = "1942", Kategori = "Roman", Sayfa = "112", Raf = "A-06" },
         new YeniKitap { YazarAd = "Andrew S.", YazarSoyad = "Tanenbaum", DogumYili = "1944", Ulke = "ABD", Baslik = "Modern Operating Systems", Isbn = "9780000000134", Yayinevi = "Pearson", Yil = "2014", Kategori = "Bilgisayar Bilimleri", Sayfa = "1136", Raf = "C-40" }
     };
 
@@ -48,7 +48,7 @@ public static class ZiyaretciUretici
     public static List<Ziyaretci> Senaryo()
     {
         var burak = YeniUye("Burak", "Koç", "21118080010", "burak");
-        burak.Istekler.Add(OduncIstegi(burak, "B000201", "Kürk Mantolu Madonna", "Teşekkürler! Bir de Kürk Mantolu Madonna'yı ödünç almak istiyorum."));
+        burak.Istekler.Add(OduncIstegi(burak, "B000201", "Satranç", "Teşekkürler! Bir de Satranç kitabını ödünç almak istiyorum."));
 
         var can = new Ziyaretci { AdSoyad = "Can Öztürk", Resim = "can", UyeNo = 5 };
         can.Istekler.Add(IadeIstegi("B000501", "Database System Concepts", "Merhaba, bu kitabı geri getirdim."));
@@ -58,7 +58,7 @@ public static class ZiyaretciUretici
 
         var elif = new Ziyaretci { AdSoyad = "Elif Yıldız", Resim = "elif", UyeNo = 4 };
         elif.Istekler.Add(IadeIstegi("B000701", "Clean Code", "Merhaba, bu kitabı getirdim ama biraz geciktim."));
-        elif.Istekler.Add(OduncIstegi(elif, "B000301", "Saatleri Ayarlama Enstitüsü", "Bu kitabı da ödünç alabilir miyim?"));
+        elif.Istekler.Add(OduncIstegi(elif, "B000301", "Dönüşüm", "Bu kitabı da ödünç alabilir miyim?"));
 
         return new List<Ziyaretci> { burak, can, zeynep, elif, Gorevli(yeniKitaplar[0]) };
     }
