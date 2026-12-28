@@ -8,5 +8,5 @@ BMT-311 Veri Tabanı Yönetim Sistemleri dersi projesi. Kütüphanecinin masası
 ## Kurulum
 
 1. pgAdmin'de `ekutuphane` adında bir veritabanı oluşturun.
-2. `Veritabani` klasöründeki dosyaları sırayla çalıştırın: 1, 2, 3.
+2. `Veritabani` klasöründeki dosyaları sırayla çalıştırın: 1, 2, 3, 4.
 3. `eKutuphane` klasörünü Unity Hub'da **Add project from disk** ile açın. Npgsql ilk açılışta kendiliğinden kurulur.

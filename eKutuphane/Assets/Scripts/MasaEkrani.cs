@@ -232,6 +232,7 @@ public class MasaEkrani : MonoBehaviour
         try
         {
             Veritabani.OrnekVerileriYukle();
+            program.OturumuKontrolEt();
         }
         catch (Exception hata)
         {

@@ -89,6 +89,18 @@ public class Program
             OduncGoster();
     }
 
+    // Örnek veriler yüklenince sonradan eklenen personel silinir, o hesapla açık oturum kapatılır
+    public void OturumuKontrolEt()
+    {
+        if (!Oturum.Acik)
+            return;
+        var s = Veritabani.IlkSatir("SELECT ad || ' ' || soyad FROM kullanici WHERE kullanici_id = " + Oturum.KullaniciId);
+        if (s != null && s[0] == Oturum.AdSoyad)
+            return;
+        Oturum.CikisYap();
+        GirisiGoster();
+    }
+
     // Ziyaretçinin isteği üst çubukta görünür
     public void IstekYaz(string metin)
     {
@@ -137,12 +149,14 @@ public class Program
         MenuBagla("menu-uyeler", () => uyelerEkrani = new UyelerEkrani(EkranYukle(icerik, "Uyeler"), OnaySor));
         MenuBagla("menu-kitaplar", () => new KitaplarEkrani(EkranYukle(icerik, "Kitaplar"), OnaySor));
         MenuBagla("menu-yazarlar", () => new YazarlarEkrani(EkranYukle(icerik, "Yazarlar"), OnaySor));
+        MenuBagla("menu-personel", () => new PersonelEkrani(EkranYukle(icerik, "Personel"), OnaySor));
         MenuBagla("menu-raporlar", () => new RaporlarEkrani(EkranYukle(icerik, "Raporlar")));
 
         MenuBagla("menu-tablolar", () => new TablolarEkrani(EkranYukle(icerik, "Tablolar")));
 
-        // Yazar yönetimi ve tablolar yalnızca yöneticiye açık
+        // Yazarlar, personel ve tablolar yalnızca yöneticiye açık
         Arayuz.Goster(menu.Q("menu-yazarlar"), Oturum.Yonetici);
+        Arayuz.Goster(menu.Q("menu-personel"), Oturum.Yonetici);
         Arayuz.Goster(menu.Q("menu-tablolar"), Oturum.Yonetici);
         ekran.Q<Button>("hareket-temizle").clicked += () => hareketler.Clear();
 
