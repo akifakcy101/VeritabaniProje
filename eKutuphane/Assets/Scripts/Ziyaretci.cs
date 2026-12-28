@@ -181,7 +181,7 @@ public static class ZiyaretciUretici
     {
         var z = new Ziyaretci
         {
-            AdSoyad = "Mehmet Demir (Görevli)",
+            AdSoyad = "Yavuz Selim Kibiroğlu (Görevli)",
             Resim = "gorevli",
             Liste = "YENİ KİTAP LİSTESİ\n" +
                     "Yazar: " + k.YazarAd + " " + k.YazarSoyad + " (" + k.DogumYili + ", " + k.Ulke + ")\n" +

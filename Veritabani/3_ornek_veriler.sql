@@ -18,15 +18,15 @@ INSERT INTO uye_tipi (tip_adi, max_kitap, odunc_gun, gunluk_ceza) VALUES
 -- Personel (şifreler: Yonetici: Admin123!, Görevliler: Gorevli123!)
 INSERT INTO kullanici (rol_id, ad, soyad, eposta, sifre_hash, telefon) VALUES
     (1, 'Sistem',  'Yöneticisi', 'admin@ekutuphane.edu.tr', crypt('Admin123!',  gen_salt('bf')), '03125550001'),
-    (2, 'Akif',    'Akçay',      'akif.akcay@ekutuphane.edu.tr', crypt('Gorevli123!', gen_salt('bf')), '03125550002'),
-    (2, 'Mehmet',  'Demir',      'mehmet.demir@ekutuphane.edu.tr', crypt('Gorevli123!', gen_salt('bf')), '03125550003');
+    (2, 'Akif',    'Akçay',      'akifakcay@ekutuphane.edu.tr', crypt('Gorevli123!', gen_salt('bf')), '03125550002'),
+    (2, 'Yavuz Selim', 'Kibiroğlu', 'yavuzkibiroglu@ekutuphane.edu.tr', crypt('Gorevli123!', gen_salt('bf')), '03125550003');
 
 -- Üyeler procedure ile eklenir (programa girmezler, şifreleri yoktur)
-CALL sp_uye_ekle('Elif',   'Yıldız', 'elif.yildiz@gazi.edu.tr', '05325550004', 1::SMALLINT, '21118080001');
-CALL sp_uye_ekle('Can',    'Öztürk', 'can.ozturk@gazi.edu.tr', '05325550005', 1::SMALLINT, '21118080002');
-CALL sp_uye_ekle('Zeynep', 'Arslan', 'zeynep.arslan@gazi.edu.tr', '05325550006', 1::SMALLINT, '21118080003');
-CALL sp_uye_ekle('Ali',    'Şahin',  'ali.sahin@gazi.edu.tr', '05325550007', 2::SMALLINT, NULL);
-CALL sp_uye_ekle('Fatma',  'Çelik',  'fatma.celik@gazi.edu.tr', '05325550008', 3::SMALLINT, NULL);
+CALL sp_uye_ekle('Elif',   'Yıldız', 'elifyildiz@gazi.edu.tr', '05325550004', 1::SMALLINT, '21118080001');
+CALL sp_uye_ekle('Can',    'Öztürk', 'canozturk@gazi.edu.tr', '05325550005', 1::SMALLINT, '21118080002');
+CALL sp_uye_ekle('Zeynep', 'Arslan', 'zeyneparslan@gazi.edu.tr', '05325550006', 1::SMALLINT, '21118080003');
+CALL sp_uye_ekle('Ali',    'Şahin',  'alisahin@gazi.edu.tr', '05325550007', 2::SMALLINT, NULL);
+CALL sp_uye_ekle('Fatma',  'Çelik',  'fatmacelik@gazi.edu.tr', '05325550008', 3::SMALLINT, NULL);
 
 INSERT INTO yayinevi (ad, sehir) VALUES
     ('Can Yayınları', 'İstanbul'),
@@ -73,32 +73,32 @@ INSERT INTO yazar (ad, soyad, dogum_yili, ulke) VALUES
 
 -- ISBN değerleri örnek amaçlıdır
 INSERT INTO kitap (isbn, baslik, yayinevi_id, kategori_id, yayin_yili, sayfa_sayisi, dil, e_kitap_url) VALUES
-    ('9789750000202', '1984', 1, 7, 1949, NULL, 'Türkçe', NULL),
-    ('9789750000237', 'Satranç', 2, 8, 1942, NULL, 'Türkçe', 'https://ekutuphane.example/e/2'),
-    ('9789750000251', 'Dönüşüm', 2, 8, 1915, NULL, 'Türkçe', NULL),
+    ('9789750000202', '1984', 1, 7, 1949, 352, 'Türkçe', NULL),
+    ('9789750000237', 'Satranç', 2, 8, 1942, 64, 'Türkçe', 'https://ekutuphane.example/e/2'),
+    ('9789750000251', 'Dönüşüm', 2, 8, 1915, 74, 'Türkçe', NULL),
     ('9780000000042', 'Database Systems', 4, 4, 2015, 1440, 'İngilizce', 'https://ekutuphane.example/e/4'),
     ('9780000000059', 'Database System Concepts', 5, 4, 2019, 1376, 'İngilizce', NULL),
     ('9780000000066', 'Introduction to Algorithms', 6, 5, 2022, 1312, 'İngilizce', NULL),
     ('9780000000073', 'Clean Code', 7, 6, 2008, 464, 'İngilizce', NULL),
-    ('9789750000209', 'Hayvan Çiftliği', 1, 3, 1945, NULL, 'Türkçe', NULL),
-    ('9789750000216', 'İnsan Neyle Yaşar?', 2, 8, 1885, NULL, 'Türkçe', NULL),
-    ('9789750000223', 'Beyaz Diş', 2, 3, 1906, NULL, 'Türkçe', NULL),
-    ('9789750000230', 'Olağanüstü Bir Gece', 2, 8, 1922, NULL, 'Türkçe', NULL),
-    ('9789750000244', 'Bilinmeyen Bir Kadının Mektubu', 2, 8, 1922, NULL, 'Türkçe', NULL),
-    ('9789750000258', 'Köpek Kalbi', 2, 3, 1968, NULL, 'Türkçe', NULL),
-    ('9789750000265', 'Otomatik Portakal', 2, 3, 1962, NULL, 'Türkçe', NULL),
-    ('9789750000272', 'Fahrenheit 451', 3, 7, 1953, NULL, 'Türkçe', NULL),
-    ('9789750000279', 'Uzayda Piknik', 3, 7, 1972, NULL, 'Türkçe', NULL),
-    ('9789750000286', 'Cesur Yeni Dünya', 3, 7, 1932, NULL, 'Türkçe', NULL),
-    ('9789750000293', 'İnsanlar', 8, 7, 2013, NULL, 'Türkçe', NULL),
-    ('9789750000300', 'Gece Yarısı Kütüphanesi', 8, 3, 2020, NULL, 'Türkçe', NULL),
-    ('9789750000307', 'Olasılıksız', 9, 7, 2005, NULL, 'Türkçe', NULL),
-    ('9789750000314', 'Yeraltından Notlar', 2, 3, 1864, NULL, 'Türkçe', NULL),
-    ('9789750000321', 'Martin Eden', 2, 3, 1909, NULL, 'Türkçe', NULL),
-    ('9789750000328', 'Babalar ve Oğullar', 2, 3, 1862, NULL, 'Türkçe', NULL),
-    ('9789750000335', 'Vakıf', 3, 7, 1951, NULL, 'Türkçe', NULL),
-    ('9789750000342', 'Mars Yıllıkları', 3, 7, 1950, NULL, 'Türkçe', NULL),
-    ('9789750000349', 'Yıldız Gemisi Askerleri', 3, 7, 1959, NULL, 'Türkçe', NULL);
+    ('9789750000209', 'Hayvan Çiftliği', 1, 3, 1945, 152, 'Türkçe', NULL),
+    ('9789750000216', 'İnsan Neyle Yaşar?', 2, 8, 1885, 86, 'Türkçe', NULL),
+    ('9789750000223', 'Beyaz Diş', 2, 3, 1906, 258, 'Türkçe', NULL),
+    ('9789750000230', 'Olağanüstü Bir Gece', 2, 8, 1922, 69, 'Türkçe', NULL),
+    ('9789750000244', 'Bilinmeyen Bir Kadının Mektubu', 2, 8, 1922, 68, 'Türkçe', NULL),
+    ('9789750000258', 'Köpek Kalbi', 2, 3, 1968, 132, 'Türkçe', NULL),
+    ('9789750000265', 'Otomatik Portakal', 2, 3, 1962, 171, 'Türkçe', NULL),
+    ('9789750000272', 'Fahrenheit 451', 3, 7, 1953, 208, 'Türkçe', NULL),
+    ('9789750000279', 'Uzayda Piknik', 3, 7, 1972, 200, 'Türkçe', NULL),
+    ('9789750000286', 'Cesur Yeni Dünya', 3, 7, 1932, 272, 'Türkçe', NULL),
+    ('9789750000293', 'İnsanlar', 8, 7, 2013, 296, 'Türkçe', NULL),
+    ('9789750000300', 'Gece Yarısı Kütüphanesi', 8, 3, 2020, 296, 'Türkçe', NULL),
+    ('9789750000307', 'Olasılıksız', 9, 7, 2005, 494, 'Türkçe', NULL),
+    ('9789750000314', 'Yeraltından Notlar', 2, 3, 1864, 140, 'Türkçe', NULL),
+    ('9789750000321', 'Martin Eden', 2, 3, 1909, 517, 'Türkçe', NULL),
+    ('9789750000328', 'Babalar ve Oğullar', 2, 3, 1862, 256, 'Türkçe', NULL),
+    ('9789750000335', 'Vakıf', 3, 7, 1951, 304, 'Türkçe', NULL),
+    ('9789750000342', 'Mars Yıllıkları', 3, 7, 1950, 310, 'Türkçe', NULL),
+    ('9789750000349', 'Yıldız Gemisi Askerleri', 3, 7, 1959, 308, 'Türkçe', NULL);
 
 INSERT INTO kitap_yazar (kitap_id, yazar_id, sira) VALUES
     (1, 1, 1),
